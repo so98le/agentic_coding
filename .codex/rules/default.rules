@@ -1,0 +1,390 @@
+# 현재 환경은 Microsoft Windows 10과 Windows PowerShell 5.1이며, 이 규칙 파일은 shell command 승인만 제어한다.
+# 파일 수정 범위 자체는 `.codex/config.toml`의 `sandbox_mode = "workspace-write"`가 담당하므로, 여기서는 실행 허용 여부만 정한다.
+# 각 규칙은 `allow`, `prompt`, `forbidden` 중 하나를 고르며, 더 엄격한 값일수록 확인은 늘지만 위험은 줄어든다.
+
+# 프로젝트 내부 읽기와 탐색은 바로 허용한다.
+# 현재 decision은 `allow`이고, 대안은 `prompt`와 `forbidden`이다.
+# 예: `ls`, `rg TODO`, `cat README.md`, `head AGENTS.md` 같은 조회는 멈추지 않게 한다.
+prefix_rule(
+    pattern = [["ls", "pwd", "cat", "head", "tail", "rg", "grep", "find"]],
+    decision = "allow",
+    justification = "프로젝트 내부 파일 읽기와 탐색은 자동 허용한다.",
+    match = [
+        "ls",
+        "cat README.md",
+        "rg AGENTS.md",
+    ],
+)
+
+# PowerShell 조회 명령도 같은 기준으로 허용한다.
+# 현재 decision은 `allow`이고, 대안은 `prompt`와 `forbidden`이다.
+# 예: `Get-ChildItem`, `Get-Location`, `Get-Content README.md`, `Select-String TODO`를 바로 실행할 수 있게 한다.
+prefix_rule(
+    pattern = [["Get-ChildItem", "Get-Location", "Get-Content", "Select-String"]],
+    decision = "allow",
+    justification = "PowerShell 기반 조회는 자동 허용한다.",
+    match = [
+        "Get-ChildItem",
+        "Get-Content README.md",
+        "Select-String TODO AGENTS.md",
+    ],
+)
+
+# git 조회는 자동 허용하고, 변경은 아래의 더 엄격한 규칙으로 분리한다.
+# 현재 decision은 `allow`이고, 대안은 `prompt`와 `forbidden`이다.
+# 예: `git status`, `git diff`, `git log --oneline`은 바로 확인한다.
+prefix_rule(
+    pattern = ["git", ["status", "diff", "log"]],
+    decision = "allow",
+    justification = "git 상태 확인과 차이 비교는 자동 허용한다.",
+    match = [
+        "git status",
+        "git diff --stat",
+        "git log --oneline -5",
+    ],
+)
+
+# Python 실행과 테스트는 자동 허용한다.
+# 현재 decision은 `allow`이고, 대안은 `prompt`와 `forbidden`이다.
+# 예: `python`, `python -m pytest -q`, `pytest -q`처럼 로컬 검증 흐름을 멈추지 않는다.
+prefix_rule(
+    pattern = [["python", "pytest"]],
+    decision = "allow",
+    justification = "Python 실행과 테스트는 자동 허용한다.",
+    match = [
+        "python -m pytest -q",
+        "pytest -q",
+        "python script.py",
+    ],
+)
+
+# npm 테스트는 자동 허용한다.
+# 현재 decision은 `allow`이고, 대안은 `prompt`와 `forbidden`이다.
+# 예: `npm test`는 바로 실행해도 된다.
+prefix_rule(
+    pattern = ["npm", "test"],
+    decision = "allow",
+    justification = "npm test는 자동 허용한다.",
+    match = [
+        "npm test",
+    ],
+)
+
+# npm lint도 자동 허용한다.
+# 현재 decision은 `allow`이고, 대안은 `prompt`와 `forbidden`이다.
+# 예: `npm run lint`는 코드 점검용 검증이므로 막지 않는다.
+prefix_rule(
+    pattern = ["npm", "run", "lint"],
+    decision = "allow",
+    justification = "npm run lint는 자동 허용한다.",
+    match = [
+        "npm run lint",
+    ],
+)
+
+# npm build도 자동 허용한다.
+# 현재 decision은 `allow`이고, 대안은 `prompt`와 `forbidden`이다.
+# 예: `npm run build`는 산출물 생성용 검증이므로 막지 않는다.
+prefix_rule(
+    pattern = ["npm", "run", "build"],
+    decision = "allow",
+    justification = "npm run build는 자동 허용한다.",
+    match = [
+        "npm run build",
+    ],
+)
+
+# 파일과 폴더 생성은 작업공간 안에서 자동 허용한다.
+# 현재 decision은 `allow`이고, 대안은 `prompt`와 `forbidden`이다.
+# 예: `mkdir src`, `touch notes.md`, `New-Item test.txt`처럼 새 파일을 만드는 흐름을 막지 않는다.
+prefix_rule(
+    pattern = [["mkdir", "touch", "New-Item"]],
+    decision = "allow",
+    justification = "작업공간 안의 파일과 폴더 생성은 자동 허용한다.",
+    match = [
+        "mkdir src",
+        "touch notes.md",
+        "New-Item test.txt",
+    ],
+)
+
+# 안전한 패치와 적용은 자동 허용한다.
+# 현재 decision은 `allow`이고, 대안은 `prompt`와 `forbidden`이다.
+# 예: `apply_patch`, `git apply fix.patch`, `patch -p1 < fix.patch`는 수정 작업의 표준 흐름으로 둔다.
+prefix_rule(
+    pattern = [["apply_patch", "patch"]],
+    decision = "allow",
+    justification = "패치 적용은 자동 허용한다.",
+    match = [
+        "apply_patch",
+        "patch -p1 < fix.patch",
+    ],
+)
+
+# git apply도 같은 안전한 패치 경로로 허용한다.
+# 현재 decision은 `allow`이고, 대안은 `prompt`와 `forbidden`이다.
+# 예: `git apply fix.patch`는 로컬 패치 검증 흐름을 유지한다.
+prefix_rule(
+    pattern = ["git", "apply"],
+    decision = "allow",
+    justification = "git apply는 자동 허용한다.",
+    match = [
+        "git apply fix.patch",
+    ],
+)
+
+# git commit은 검토가 필요한 변경 확정이므로 묻는다.
+# 현재 decision은 `prompt`이고, 대안은 `allow`와 `forbidden`이다.
+# 예: `git commit -m test`는 자동 실행하지 않고 확인을 받는다.
+prefix_rule(
+    pattern = ["git", "commit"],
+    decision = "prompt",
+    justification = "git commit은 변경 확정이므로 확인 후 실행한다.",
+    match = [
+        "git commit -m test",
+        "git commit --amend",
+    ],
+)
+
+# git reset은 기본적으로 묻고, 더 파괴적인 형태는 아래에서 막는다.
+# 현재 decision은 `prompt`이고, 대안은 `allow`와 `forbidden`이다.
+# 예: `git reset HEAD~1`은 실행 전 확인이 필요하다.
+prefix_rule(
+    pattern = ["git", "reset"],
+    decision = "prompt",
+    justification = "git reset은 히스토리를 바꿀 수 있어 확인 후 실행한다.",
+    match = [
+        "git reset HEAD~1",
+        "git reset --soft HEAD~1",
+    ],
+)
+
+# git clean도 먼저 묻는다.
+# 현재 decision은 `prompt`이고, 대안은 `allow`와 `forbidden`이다.
+# 예: `git clean -n`이나 `git clean -fd`처럼 작업을 정리하는 명령은 확인 후 처리한다.
+prefix_rule(
+    pattern = ["git", "clean"],
+    decision = "prompt",
+    justification = "git clean은 작업 파일을 지울 수 있어 확인 후 실행한다.",
+    match = [
+        "git clean -n",
+        "git clean -fd",
+    ],
+)
+
+# pip install은 네트워크 접근 가능성이 높아 먼저 묻는다.
+# 현재 decision은 `prompt`이고, 대안은 `allow`와 `forbidden`이다.
+# 예: `pip install -r requirements.txt`는 외부 다운로드가 있을 수 있다.
+prefix_rule(
+    pattern = ["pip", "install"],
+    decision = "prompt",
+    justification = "pip install은 네트워크 접근 가능성이 있어 확인 후 실행한다.",
+    match = [
+        "pip install -r requirements.txt",
+        "pip install pytest",
+    ],
+)
+
+# npm install도 같은 이유로 먼저 묻는다.
+# 현재 decision은 `prompt`이고, 대안은 `allow`와 `forbidden`이다.
+# 예: `npm install`, `npm ci`는 의존성 다운로드가 발생할 수 있다.
+prefix_rule(
+    pattern = ["npm", ["install", "ci"]],
+    decision = "prompt",
+    justification = "npm install과 npm ci는 네트워크 접근 가능성이 있어 확인 후 실행한다.",
+    match = [
+        "npm install",
+        "npm ci",
+    ],
+)
+
+# Python으로 pip 설치를 호출하는 경우도 먼저 묻는다.
+# 현재 decision은 `prompt`이고, 대안은 `allow`와 `forbidden`이다.
+# 예: `python -m pip install -r requirements.txt`는 외부 다운로드가 있을 수 있다.
+prefix_rule(
+    pattern = ["python", "-m", "pip", "install"],
+    decision = "prompt",
+    justification = "python -m pip install은 네트워크 접근 가능성이 있어 확인 후 실행한다.",
+    match = [
+        "python -m pip install -r requirements.txt",
+    ],
+)
+
+# 네트워크 접근이 쉬운 일반 다운로드 명령은 먼저 묻는다.
+# 현재 decision은 `prompt`이고, 대안은 `allow`와 `forbidden`이다.
+# 예: `curl`, `wget`, `Invoke-WebRequest`, `Invoke-RestMethod`는 원격 전송이 있을 수 있다.
+prefix_rule(
+    pattern = [["curl", "wget", "Invoke-WebRequest", "iwr", "Invoke-RestMethod", "irm"]],
+    decision = "prompt",
+    justification = "다운로드와 원격 호출은 네트워크 접근 가능성이 있어 확인 후 실행한다.",
+    match = [
+        "curl https://example.com",
+        "Invoke-WebRequest https://example.com",
+        "wget https://example.com/file",
+    ],
+)
+
+# git clone은 원격 저장소 접근이므로 먼저 묻는다.
+# 현재 decision은 `prompt`이고, 대안은 `allow`와 `forbidden`이다.
+# 예: `git clone https://example.com/repo.git`처럼 원격 복제는 자동 허용하지 않는다.
+prefix_rule(
+    pattern = ["git", "clone"],
+    decision = "prompt",
+    justification = "git clone은 원격 저장소 접근이 있어 확인 후 실행한다.",
+    match = [
+        "git clone https://example.com/repo.git",
+    ],
+)
+
+# 복잡한 셸 래퍼는 내부에 안전하지 않은 명령이 섞일 수 있어 먼저 묻는다.
+# 현재 decision은 `prompt`이고, 대안은 `allow`와 `forbidden`이다.
+# 예: `bash -lc '...'`, `sh -c '...'`, `zsh -c '...'`처럼 문자열로 감싼 명령은 자동 허용하지 않는다.
+prefix_rule(
+    pattern = [["bash", "sh", "zsh"], ["-lc", "-c"]],
+    decision = "prompt",
+    justification = "셸 래퍼는 여러 명령을 숨길 수 있어 확인 후 실행한다.",
+    match = [
+        "bash -lc \"git status\"",
+        "sh -c \"ls\"",
+        "zsh -c \"pwd\"",
+    ],
+)
+
+# PowerShell과 cmd 래퍼도 마찬가지로 먼저 묻는다.
+# 현재 decision은 `prompt`이고, 대안은 `allow`와 `forbidden`이다.
+# 예: `pwsh -Command ...`, `powershell -Command ...`, `cmd /c ...`는 복잡한 문자열 실행으로 볼 수 있다.
+prefix_rule(
+    pattern = [["pwsh", "powershell"], "-Command"],
+    decision = "prompt",
+    justification = "PowerShell 래퍼는 복잡한 명령을 감출 수 있어 확인 후 실행한다.",
+    match = [
+        "pwsh -Command \"git status\"",
+        "powershell -Command \"Get-ChildItem\"",
+    ],
+)
+
+prefix_rule(
+    pattern = ["cmd", "/c"],
+    decision = "prompt",
+    justification = "cmd /c는 복잡한 명령 체인을 감출 수 있어 확인 후 실행한다.",
+    match = [
+        "cmd /c dir",
+    ],
+)
+
+# git push는 원격 반영이므로 자동 실행하지 않는다.
+# 현재 decision은 `forbidden`이고, 대안은 `prompt`와 `allow`이다.
+# 예: `git push`, `git push origin main`은 차단한다.
+prefix_rule(
+    pattern = ["git", "push"],
+    decision = "forbidden",
+    justification = "git push는 원격 반영이므로 금지한다. 필요하면 로컬 검토만 수행한다.",
+    match = [
+        "git push",
+        "git push origin main",
+    ],
+)
+
+# rm -rf는 가장 대표적인 파괴적 삭제라서 차단한다.
+# 현재 decision은 `forbidden`이고, 대안은 `prompt`와 `allow`이다.
+# 예: `rm -rf data`처럼 전체 삭제 위험이 있는 명령은 실행하지 않는다.
+prefix_rule(
+    pattern = ["rm", "-rf"],
+    decision = "forbidden",
+    justification = "rm -rf는 파괴적 삭제이므로 금지한다. 안전한 대안으로 범위를 좁혀 확인한다.",
+    match = [
+        "rm -rf data",
+        "rm -rf .",
+    ],
+)
+
+# PowerShell의 재귀 강제 삭제도 차단한다.
+# 현재 decision은 `forbidden`이고, 대안은 `prompt`와 `allow`이다.
+# 예: `Remove-Item -Recurse -Force .\\build`는 대규모 삭제라서 실행하지 않는다.
+prefix_rule(
+    pattern = ["Remove-Item", "-Recurse", "-Force"],
+    decision = "forbidden",
+    justification = "Remove-Item -Recurse -Force는 파괴적 삭제이므로 금지한다.",
+    match = [
+        "Remove-Item -Recurse -Force .\\build",
+    ],
+)
+
+# git reset --hard는 되돌리기 어려운 파괴적 히스토리 변경이라서 차단한다.
+# 현재 decision은 `forbidden`이고, 대안은 `prompt`와 `allow`이다.
+# 예: `git reset --hard HEAD~1`은 자동 실행하지 않는다.
+prefix_rule(
+    pattern = ["git", "reset", "--hard"],
+    decision = "forbidden",
+    justification = "git reset --hard는 파괴적이므로 금지한다. 더 안전한 reset은 확인 후만 허용한다.",
+    match = [
+        "git reset --hard HEAD~1",
+    ],
+)
+
+# 더 파괴적인 git clean 변형도 차단한다.
+# 현재 decision은 `forbidden`이고, 대안은 `prompt`와 `allow`이다.
+# 예: `git clean -fdx`처럼 추적되지 않은 파일까지 광범위하게 지우는 명령은 막는다.
+prefix_rule(
+    pattern = ["git", "clean", "-fdx"],
+    decision = "forbidden",
+    justification = "git clean -fdx는 광범위한 삭제이므로 금지한다.",
+    match = [
+        "git clean -fdx",
+    ],
+)
+
+# .env, secret, credential, API key 계열 파일의 내용 출력은 금지한다.
+# 현재 decision은 `forbidden`이고, 대안은 `prompt`와 `allow`이다.
+# 예: `cat .env`, `Get-Content secrets.txt`, `rg api_key credentials.md`는 출력 자체를 막는다.
+prefix_rule(
+    pattern = [["cat", "head", "tail", "Get-Content", "Select-String", "grep", "rg", "find", "type"], [".env", ".env.local", ".env.development", ".env.production", ".envrc", "secret", "secrets", "secret.txt", "secrets.txt", "secret.md", "secrets.md", "credential", "credentials", "credential.txt", "credentials.txt", "credential.md", "credentials.md", "api-key", "api_key", "api_key.txt", "api_key.md", "apikey", ".npmrc", ".pypirc"]],
+    decision = "forbidden",
+    justification = "비밀 정보 파일의 내용 출력은 금지한다. 필요한 경우 안전한 대체 수단을 사용한다.",
+    match = [
+        "cat .env",
+        "Get-Content secrets.txt",
+        "rg api_key credentials.md",
+    ],
+)
+
+# 같은 계열의 민감한 파일을 수정하거나 삭제하는 시도도 차단한다.
+# 현재 decision은 `forbidden`이고, 대안은 `prompt`와 `allow`이다.
+# 예: `Set-Content .env`, `Out-File credentials.txt`, `Remove-Item api_key.txt`를 허용하지 않는다.
+prefix_rule(
+    pattern = [["Set-Content", "Out-File", "Add-Content", "New-Item", "Remove-Item", "Copy-Item", "Move-Item"], [".env", ".env.local", ".env.development", ".env.production", ".envrc", "secret", "secrets", "secret.txt", "secrets.txt", "secret.md", "secrets.md", "credential", "credentials", "credential.txt", "credentials.txt", "credential.md", "credentials.md", "api-key", "api_key", "api_key.txt", "api_key.md", "apikey", ".npmrc", ".pypirc"]],
+    decision = "forbidden",
+    justification = "비밀 정보 파일의 수정과 삭제는 금지한다. 필요하면 다른 경로와 절차를 사용한다.",
+    match = [
+        "Set-Content .env",
+        "Out-File credentials.txt",
+        "Remove-Item api_key.txt",
+    ],
+)
+
+# Windows 시스템 설정과 권한 변경에 가까운 명령은 차단한다.
+# 현재 decision은 `forbidden`이고, 대안은 `prompt`와 `allow`이다.
+# 예: `Set-ExecutionPolicy`, `netsh`, `schtasks`, `diskpart`, `icacls`, `takeown`은 시스템 수준 변경에 해당할 수 있다.
+prefix_rule(
+    pattern = [["Set-ExecutionPolicy", "netsh", "schtasks", "diskpart", "bcdedit", "icacls", "takeown", "regedit"]],
+    decision = "forbidden",
+    justification = "시스템 설정과 권한 변경 명령은 금지한다.",
+    match = [
+        "Set-ExecutionPolicy RemoteSigned",
+        "netsh interface show interface",
+        "icacls C:\\Windows",
+    ],
+)
+
+# registry 변경은 차단하고, 조회는 필요하면 별도 확인으로 다룬다.
+# 현재 decision은 `forbidden`이고, 대안은 `prompt`와 `allow`이다.
+# 예: `reg add`, `reg delete`, `reg import`는 시스템 설정을 바꾸는 동작이다.
+prefix_rule(
+    pattern = ["reg", ["add", "delete", "import", "load", "save", "restore", "unload"]],
+    decision = "forbidden",
+    justification = "registry 변경은 시스템 설정 변경이므로 금지한다.",
+    match = [
+        "reg add HKCU\\Software\\Example /v Test /t REG_SZ /d 1 /f",
+        "reg delete HKCU\\Software\\Example /f",
+    ],
+)

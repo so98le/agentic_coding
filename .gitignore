@@ -1,0 +1,28 @@
+# 로컬 편집기 설정
+.vscode/
+.idea/
+
+# 운영체제에서 생성되는 파일
+.DS_Store
+Thumbs.db
+
+# 환경 변수와 비밀 정보
+.env
+.env.*
+!.env.example
+
+# Python 산출물
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+
+# Node.js 산출물
+node_modules/
+dist/
+build/
+coverage/
+
+# 일반 로그와 임시 파일
+*.log
+*.tmp
