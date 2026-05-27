@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>수원 일주일 날씨와 옷차림 가이드</title>
+  <title>수원 날씨 가이드 | 7일 예보와 옷차림 추천</title>
   <style>
     :root {
       --bg: #07111f;
-      --bg-soft: #0f1a2f;
-      --panel: rgba(15, 26, 47, 0.86);
+      --bg-soft: #0d1728;
+      --panel: rgba(15, 26, 47, 0.84);
       --panel-strong: rgba(19, 32, 58, 0.94);
-      --card: rgba(17, 28, 50, 0.92);
+      --card: rgba(17, 28, 50, 0.94);
       --line: rgba(255, 255, 255, 0.09);
       --text: #f4f7fb;
       --muted: #a8b4c8;
@@ -26,9 +26,7 @@
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
-
     body {
       margin: 0;
       min-height: 100vh;
@@ -38,48 +36,51 @@
         radial-gradient(circle at top left, rgba(104, 213, 255, 0.16), transparent 30%),
         radial-gradient(circle at top right, rgba(255, 211, 107, 0.12), transparent 26%),
         linear-gradient(180deg, #050a14 0%, #07111f 35%, #050a14 100%);
-      line-height: 1.55;
     }
 
     a { color: inherit; text-decoration: none; }
+    button, summary { font: inherit; }
+    button { border: 0; cursor: pointer; }
 
     .page-shell {
       position: relative;
-      overflow-x: hidden;
+      isolation: isolate;
+      overflow: clip;
     }
 
     .noise {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      opacity: 0.06;
+      opacity: 0.04;
+      mix-blend-mode: screen;
       background-image:
-        linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-      background-size: 28px 28px;
-      mask-image: radial-gradient(circle at center, black 60%, transparent 100%);
+        linear-gradient(rgba(255,255,255,.2) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.2) 1px, transparent 1px);
+      background-size: 16px 16px;
+      z-index: -2;
     }
 
     .container {
-      width: min(100% - 32px, var(--max-width));
+      width: min(var(--max-width), calc(100% - 40px));
       margin: 0 auto;
     }
 
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 40;
-      backdrop-filter: blur(18px);
-      background: linear-gradient(180deg, rgba(5, 10, 20, 0.94), rgba(5, 10, 20, 0.72));
+      z-index: 20;
+      backdrop-filter: blur(20px);
+      background: rgba(6, 12, 23, 0.82);
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     .topbar-inner {
-      min-height: 76px;
+      min-height: 74px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
+      gap: 20px;
     }
 
     .brand {
@@ -87,65 +88,39 @@
       align-items: center;
       gap: 12px;
       font-weight: 800;
-      letter-spacing: 0.03em;
-      font-size: 1rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
     }
 
     .brand-mark {
-      width: 42px;
-      height: 42px;
+      width: 38px;
+      height: 38px;
       border-radius: 14px;
       display: grid;
       place-items: center;
-      color: #07111f;
-      background: linear-gradient(135deg, var(--accent) 0%, #8df0ff 100%);
-      box-shadow: 0 14px 30px rgba(104, 213, 255, 0.24);
+      background: linear-gradient(135deg, #68d5ff, #7ef0b6);
+      color: #06101f;
+      font-weight: 900;
+      box-shadow: 0 12px 24px rgba(104, 213, 255, 0.22);
     }
 
     .nav {
       display: flex;
-      align-items: center;
-      gap: 22px;
+      flex-wrap: wrap;
+      gap: 20px;
       color: var(--muted);
-      font-size: 0.95rem;
+      font-weight: 600;
     }
 
-    .nav a {
-      position: relative;
-      padding: 8px 0;
-      transition: color 180ms ease;
-    }
-
-    .nav a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 100%;
-      height: 2px;
-      transform: scaleX(0);
-      transform-origin: left;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      transition: transform 180ms ease;
-    }
-
-    .nav a:hover,
-    .nav a:focus-visible {
-      color: var(--text);
-    }
-
-    .nav a:hover::after,
-    .nav a:focus-visible::after {
-      transform: scaleX(1);
-    }
+    .nav a:hover { color: var(--text); }
 
     .hero {
-      padding: 30px 0 14px;
+      padding: 34px 0 26px;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+      grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr);
       gap: 18px;
       align-items: stretch;
     }
@@ -153,55 +128,59 @@
     .hero-copy,
     .hero-panel,
     .section-panel,
-    .info-card,
-    .forecast-card,
     .guide-card,
-    .check-card {
+    .check-card,
+    .cta-box,
+    .info-card {
       border: 1px solid var(--line);
       box-shadow: var(--shadow);
+      background: var(--panel);
       backdrop-filter: blur(16px);
     }
 
     .hero-copy {
-      background:
-        linear-gradient(135deg, rgba(13, 23, 42, 0.96), rgba(13, 23, 42, 0.8)),
-        radial-gradient(circle at top right, rgba(104, 213, 255, 0.16), transparent 28%);
       border-radius: var(--radius-xl);
       padding: 34px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 420px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-copy::after {
+      content: "";
+      position: absolute;
+      inset: auto -50px -40px auto;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(104,213,255,.16), transparent 65%);
+      pointer-events: none;
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      align-self: flex-start;
-      margin-bottom: 14px;
-      padding: 8px 12px;
+      padding: 10px 14px;
       border-radius: 999px;
-      background: rgba(104, 213, 255, 0.12);
-      color: #caefff;
-      border: 1px solid rgba(104, 213, 255, 0.18);
-      font-size: 0.85rem;
-      font-weight: 700;
+      background: rgba(255, 255, 255, 0.06);
+      color: #d9e7ff;
+      font-size: 0.9rem;
+      letter-spacing: 0.01em;
     }
 
     .hero-title {
-      margin: 0;
-      font-size: clamp(2.4rem, 6vw, 5rem);
-      line-height: 0.96;
+      margin: 18px 0 14px;
+      font-size: clamp(2.4rem, 4vw, 4.5rem);
+      line-height: 1.05;
       letter-spacing: -0.05em;
-      max-width: 11ch;
     }
 
     .hero-copy p {
-      max-width: 58ch;
-      margin: 18px 0 0;
-      color: #dbe4f2;
-      font-size: 1.05rem;
+      margin: 0;
+      max-width: 68ch;
+      color: #dbe4f1;
+      line-height: 1.8;
+      font-size: 1.02rem;
     }
 
     .hero-actions {
@@ -215,58 +194,70 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      padding: 13px 18px;
-      border-radius: 14px;
-      font-weight: 800;
-      border: 1px solid transparent;
-      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background 180ms ease;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 16px;
+      font-weight: 700;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
     }
 
-    .btn:hover,
-    .btn:focus-visible {
-      transform: translateY(-2px);
-    }
-
+    .btn:hover { transform: translateY(-1px); }
     .btn-primary {
-      color: #0b111c;
-      background: linear-gradient(135deg, #ffe074, #7df0bf);
-      box-shadow: 0 14px 36px rgba(125, 240, 191, 0.18);
+      background: linear-gradient(135deg, #68d5ff, #7ef0b6);
+      color: #06101f;
+      box-shadow: 0 14px 28px rgba(104, 213, 255, 0.24);
     }
-
     .btn-secondary {
-      color: var(--text);
       background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text);
     }
 
     .hero-panel {
       border-radius: var(--radius-xl);
-      background:
-        linear-gradient(180deg, rgba(17, 28, 50, 0.96), rgba(10, 18, 32, 0.9)),
-        radial-gradient(circle at 20% 20%, rgba(255, 211, 107, 0.14), transparent 22%),
-        radial-gradient(circle at 78% 28%, rgba(104, 213, 255, 0.18), transparent 20%);
-      padding: 24px;
+      padding: 22px;
       display: grid;
       gap: 16px;
-      min-height: 420px;
     }
 
-    .hero-summary {
+    .hero-summary,
+    .outfit-box,
+    .detail-card,
+    .faq-side {
       border-radius: 24px;
-      background: rgba(7, 13, 24, 0.5);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      padding: 20px;
+      padding: 22px;
+      background: var(--panel-strong);
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .hero-summary h2 {
-      margin: 0 0 8px;
-      font-size: 1.45rem;
+    .hero-summary h2,
+    .outfit-box h3,
+    .faq-side h3 {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
     }
 
-    .hero-summary p {
+    .hero-summary p,
+    .outfit-box p,
+    .faq-side p {
       margin: 0;
-      color: var(--muted);
+      color: #dbe4f1;
+      line-height: 1.7;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .pill {
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #eef4fd;
+      font-size: 0.9rem;
     }
 
     .hero-clue {
@@ -276,44 +267,29 @@
     }
 
     .clue {
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.04);
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.06);
-      padding: 14px;
+    }
+
+    .clue strong,
+    .clue span {
+      display: block;
     }
 
     .clue strong {
-      display: block;
-      margin-bottom: 5px;
-      font-size: 1.2rem;
+      font-size: 1.1rem;
+      margin-bottom: 6px;
     }
-
     .clue span {
       color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      color: #eaf1fb;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      font-size: 0.84rem;
+      font-size: 0.92rem;
+      line-height: 1.55;
     }
 
     .section {
-      padding: 16px 0 18px;
+      padding: 18px 0 0;
     }
 
     .section-head {
@@ -326,18 +302,19 @@
 
     .section-title {
       margin: 0;
-      font-size: clamp(1.45rem, 3vw, 2.2rem);
-      letter-spacing: -0.03em;
+      font-size: clamp(1.55rem, 2vw, 2rem);
+      letter-spacing: -0.04em;
     }
 
     .section-subtitle {
-      margin: 6px 0 0;
-      max-width: 64ch;
+      margin: 8px 0 0;
       color: var(--muted);
+      line-height: 1.7;
+      max-width: 68ch;
     }
 
     .section-link {
-      color: #ffe28f;
+      color: #dff5ff;
       font-weight: 700;
       white-space: nowrap;
     }
@@ -350,194 +327,237 @@
 
     .info-card {
       border-radius: var(--radius-lg);
-      background: var(--card);
       padding: 18px;
-      min-height: 140px;
-      display: grid;
-      align-content: space-between;
-      transition: transform 180ms ease, border-color 180ms ease;
-    }
-
-    .info-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(255, 255, 255, 0.15);
+      min-height: 154px;
     }
 
     .info-card strong {
       display: block;
-      font-size: 1.8rem;
-      margin-bottom: 4px;
+      font-size: 1.55rem;
+      margin-bottom: 10px;
       letter-spacing: -0.03em;
     }
 
     .info-card span {
+      display: block;
       color: var(--muted);
-      font-size: 0.92rem;
+      line-height: 1.7;
     }
 
     .panel-shell {
       display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+      grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
       gap: 14px;
-      align-items: start;
     }
 
     .section-panel {
       border-radius: var(--radius-xl);
-      background: var(--panel);
-      padding: 20px;
+      padding: 18px;
+    }
+
+    .forecast-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .forecast-flag {
+      border-radius: 20px;
+      padding: 16px 18px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .forecast-flag span {
+      display: block;
+    }
+
+    .forecast-flag-label {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 8px;
+    }
+
+    .forecast-flag-value {
+      color: var(--text);
+      font-weight: 800;
+      line-height: 1.5;
     }
 
     .forecast-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 16px;
     }
 
     .forecast-card {
-      appearance: none;
-      width: 100%;
       text-align: left;
+      width: 100%;
       border-radius: 20px;
-      background:
-        linear-gradient(135deg, rgba(24, 38, 66, 0.98), rgba(12, 18, 33, 0.95)),
-        radial-gradient(circle at top right, rgba(104, 213, 255, 0.08), transparent 25%);
-      padding: 16px;
-      cursor: pointer;
-      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
-    }
-
-    .forecast-card:hover,
-    .forecast-card:focus-visible,
-    .forecast-card.is-active {
-      transform: translateY(-4px);
-      border-color: rgba(104, 213, 255, 0.4);
-      box-shadow: 0 24px 42px rgba(0, 0, 0, 0.24);
-    }
-
-    .forecast-top {
+      padding: 16px 18px;
+      color: inherit;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+      min-height: 0;
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
+      flex-direction: column;
       gap: 12px;
-      margin-bottom: 12px;
+    }
+
+    .forecast-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(104, 213, 255, 0.42);
+      background: rgba(104, 213, 255, 0.08);
+    }
+
+    .forecast-card.is-active {
+      background: linear-gradient(160deg, rgba(104, 213, 255, 0.16), rgba(126, 240, 182, 0.12));
+      border-color: rgba(104, 213, 255, 0.48);
+    }
+
+    .forecast-main {
+      min-width: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "day icon"
+        "weather weather"
+        "summary summary";
+      gap: 10px 14px;
+      align-content: start;
     }
 
     .forecast-day {
+      grid-area: day;
       font-weight: 800;
-      font-size: 1rem;
-    }
-
-    .forecast-icon {
-      font-size: 1.6rem;
+      font-size: 1.08rem;
+      margin-bottom: 0;
     }
 
     .forecast-weather {
+      grid-area: weather;
       color: #dbe4f1;
-      font-weight: 700;
-      margin-bottom: 10px;
+      line-height: 1.5;
+      min-height: 0;
+      font-size: 1rem;
+    }
+
+    .forecast-tag {
+      grid-area: summary;
+      display: block;
+      margin-top: 0;
+      color: #eef4fd;
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .forecast-icon {
+      grid-area: icon;
+      font-size: 1.8rem;
+      line-height: 1;
+      align-self: start;
     }
 
     .forecast-meta {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
+      flex-wrap: nowrap;
+      gap: 10px;
+      margin: 0;
+      justify-content: flex-start;
+      overflow: hidden;
     }
 
     .meta {
-      padding: 6px 9px;
+      padding: 8px 11px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      color: #dce6f5;
+      background: rgba(255, 255, 255, 0.07);
+      color: #eef4fd;
       font-size: 0.82rem;
+      white-space: nowrap;
     }
 
     .forecast-card p {
       margin: 0;
       color: var(--muted);
+      line-height: 1.6;
       font-size: 0.94rem;
+      display: none;
     }
 
     .detail-card {
       position: sticky;
-      top: 96px;
+      top: 90px;
     }
 
     .detail-head {
       display: flex;
-      align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 10px;
+      align-items: center;
+      margin-bottom: 14px;
     }
 
     .detail-day {
-      font-size: 1.6rem;
       margin: 0;
-      letter-spacing: -0.03em;
+      font-size: 1.2rem;
+      font-weight: 800;
     }
 
     .detail-badge {
-      padding: 7px 10px;
+      padding: 8px 12px;
       border-radius: 999px;
       background: rgba(255, 211, 107, 0.12);
-      border: 1px solid rgba(255, 211, 107, 0.18);
-      color: #ffe7a1;
-      font-weight: 700;
-      font-size: 0.84rem;
+      color: #ffeaaf;
+      border: 1px solid rgba(255, 211, 107, 0.22);
+      font-size: 0.88rem;
+      white-space: nowrap;
     }
 
     .detail-weather {
-      font-size: 1.05rem;
-      color: #eaf1fb;
       margin: 0 0 14px;
+      color: #dbe4f1;
+      font-size: 1.02rem;
     }
 
     .detail-stats {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: 12px;
       margin-bottom: 14px;
     }
 
     .statbox {
       border-radius: 18px;
+      padding: 16px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.06);
-      padding: 14px;
     }
 
     .statbox span {
       display: block;
       color: var(--muted);
-      font-size: 0.82rem;
-      margin-bottom: 6px;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
     }
 
     .statbox strong {
-      font-size: 1.25rem;
+      font-size: 1.22rem;
+      letter-spacing: -0.03em;
     }
 
     .detail-copy {
       margin: 0 0 14px;
       color: #dbe4f1;
+      line-height: 1.75;
     }
 
     .outfit-box {
-      border-radius: 20px;
       background: linear-gradient(135deg, rgba(104, 213, 255, 0.12), rgba(255, 211, 107, 0.08));
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 16px;
-    }
-
-    .outfit-box h3 {
-      margin: 0 0 8px;
-      font-size: 1.05rem;
     }
 
     .outfit-box p {
-      margin: 0;
       color: #edf3fb;
     }
 
@@ -550,7 +570,6 @@
     .guide-card,
     .check-card {
       border-radius: var(--radius-lg);
-      background: var(--card);
       padding: 18px;
       min-height: 200px;
     }
@@ -578,6 +597,7 @@
     .check-card p {
       margin: 0;
       color: var(--muted);
+      line-height: 1.7;
     }
 
     .guide-list {
@@ -593,6 +613,7 @@
       gap: 8px;
       color: #e8effa;
       font-size: 0.92rem;
+      line-height: 1.6;
     }
 
     .guide-list li::before {
@@ -608,7 +629,7 @@
     }
 
     .check-card {
-      min-height: 170px;
+      min-height: 184px;
     }
 
     .check-list {
@@ -623,6 +644,7 @@
       padding-left: 18px;
       position: relative;
       color: #eef4fd;
+      line-height: 1.6;
     }
 
     .check-list li::before {
@@ -639,26 +661,21 @@
 
     .cta-box {
       border-radius: var(--radius-xl);
-      background:
-        linear-gradient(135deg, rgba(24, 38, 66, 0.96), rgba(13, 22, 40, 0.95)),
-        radial-gradient(circle at top right, rgba(255, 211, 107, 0.16), transparent 26%);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: var(--shadow);
-      padding: 22px;
+      padding: 24px;
       display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-      gap: 18px;
+      grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+      gap: 16px;
     }
 
     .cta-box h2 {
       margin: 0 0 10px;
-      font-size: clamp(1.5rem, 3vw, 2.2rem);
-      letter-spacing: -0.03em;
+      font-size: 1.6rem;
     }
 
     .cta-box p {
       margin: 0;
       color: #d7e0ef;
+      line-height: 1.75;
     }
 
     .cta-stack {
@@ -674,6 +691,7 @@
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.06);
       color: #eaf0fb;
+      line-height: 1.6;
     }
 
     footer {
@@ -701,18 +719,6 @@
       color: var(--text);
     }
 
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
     @media (max-width: 1080px) {
       .hero-grid,
       .panel-shell,
@@ -732,6 +738,10 @@
     }
 
     @media (max-width: 760px) {
+      .container {
+        width: min(var(--max-width), calc(100% - 24px));
+      }
+
       .topbar-inner {
         flex-direction: column;
         align-items: flex-start;
@@ -770,7 +780,21 @@
       }
 
       .forecast-card {
-        padding: 14px;
+        min-height: auto;
+        grid-template-columns: 1fr;
+      }
+
+      .forecast-side {
+        width: 100%;
+        align-items: flex-start;
+        flex-direction: row;
+        justify-content: space-between;
+        min-width: 0;
+      }
+
+      .section-head {
+        align-items: start;
+        flex-direction: column;
       }
     }
   </style>
@@ -781,14 +805,14 @@
 
     <header class="topbar">
       <div class="container topbar-inner">
-        <a class="brand" href="#top" aria-label="수원 날씨 가이드 홈">
+        <a class="brand" href="#top" aria-label="수원 날씨 가이드로 이동">
           <span class="brand-mark">S</span>
           <span>수원 날씨 가이드</span>
         </a>
         <nav class="nav" aria-label="주요 섹션">
-          <a href="#overview">핵심</a>
+          <a href="#overview">개요</a>
           <a href="#forecast">7일 예보</a>
-          <a href="#guide">옷차림</a>
+          <a href="#guide">옷차림 가이드</a>
           <a href="#checklist">준비물</a>
         </nav>
       </div>
@@ -798,24 +822,15 @@
       <section class="hero">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <div>
-              <div class="eyebrow">Suwon · 7-day weather & outfit guide</div>
-              <h1 class="hero-title">수원 일주일 날씨와 옷차림을 한 번에</h1>
-              <p>
-                이번 주 수원은 <strong>25~26도대 낮기온</strong>이 이어지고,
-                소나기와 구름이 섞인 날이 있어요. 얇은 옷은 기본, 비 오는 날엔
-                우산과 가벼운 겉옷을 함께 챙기면 편합니다.
-              </p>
-            </div>
-
-            <div>
-              <div class="hero-actions">
-                <a class="btn btn-primary" href="#forecast">예보 바로 보기</a>
-                <a class="btn btn-secondary" href="#guide">옷차림 추천 보기</a>
-              </div>
-              <p style="margin-top:14px; color: var(--muted); font-size: 0.9rem;">
-                예보는 공개된 외부 일기예보 요약을 참고한 화면용 페이지이며, 실제 날씨는 바뀔 수 있습니다.
-              </p>
+            <div class="eyebrow">수원 · 7일 날씨와 옷차림 추천</div>
+            <h1 class="hero-title">하루를 시작하기 전에, 수원 날씨를 한눈에 확인하세요.</h1>
+            <p>
+              이 페이지는 수원의 7일 예보를 보기 쉽게 정리하고, 비 여부와 기온에 맞는 옷차림을 함께 추천합니다.
+              오늘의 준비물까지 한 번에 확인할 수 있어 외출 전 점검용으로 쓰기 좋습니다.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#forecast">7일 예보 보기</a>
+              <a class="btn btn-secondary" href="#checklist">준비물 확인</a>
             </div>
           </div>
 
@@ -823,39 +838,39 @@
             <div class="hero-summary">
               <h2>이번 주 한 줄 요약</h2>
               <p id="weekSummary">
-                낮은 덥고 밤은 살짝 선선합니다. 비 오는 날이 섞여 있어 가벼운 우산이 있으면 좋습니다.
+                기온 차가 크지 않지만 비가 오락가락하는 날이 있어, 가벼운 겉옷과 접이식 우산이 있으면 편합니다.
               </p>
               <div class="pill-row" id="summaryPills">
-                <span class="pill">최고 26°C</span>
-                <span class="pill">최저 15°C</span>
-                <span class="pill">비 가능일 3일</span>
-                <span class="pill">추천: 반팔 + 얇은 겉옷</span>
+                <span class="pill">최고 28°C</span>
+                <span class="pill">최저 17°C</span>
+                <span class="pill">비 오는 날 3일</span>
+                <span class="pill">추천: 얇은 겉옷</span>
               </div>
             </div>
 
             <div class="hero-clue">
               <div class="clue">
-                <strong>26°C</strong>
-                <span>가장 더운 낮 기온</span>
+                <strong>28°C</strong>
+                <span>가장 더운 날의 낮 기온</span>
               </div>
               <div class="clue">
-                <strong>15°C</strong>
-                <span>가장 선선한 밤 기온</span>
+                <strong>17°C</strong>
+                <span>가장 서늘한 날의 밤 기온</span>
               </div>
               <div class="clue">
                 <strong>3일</strong>
-                <span>비가 걸릴 가능성이 큰 날</span>
+                <span>비가 올 가능성이 있는 날</span>
               </div>
               <div class="clue">
-                <strong>우산</strong>
-                <span>이번 주 필수 준비물</span>
+                <strong>겹쳐 입기</strong>
+                <span>기온 차에 대비하기 좋은 방식</span>
               </div>
             </div>
 
-            <div class="hero-summary" style="background: rgba(104,213,255,0.08);">
-              <h2 style="margin-bottom: 10px;">오늘 추천 옷차림</h2>
+            <div class="hero-summary" style="background: rgba(104, 213, 255, 0.08);">
+              <h2 style="margin-bottom: 10px;">오늘의 추천 옷차림</h2>
               <p id="todayOutfit">
-                반팔 티셔츠, 얇은 가디건, 접이식 우산, 미끄럼 덜한 신발
+                반팔 위에 얇은 셔츠나 바람막이를 더하면, 낮과 저녁 모두 편하게 보낼 수 있습니다.
               </p>
             </div>
           </aside>
@@ -868,27 +883,28 @@
             <div>
               <h2 class="section-title">핵심 정보</h2>
               <p class="section-subtitle">
-                비개발자도 한눈에 보기 좋도록, 이번 주 날씨에서 바로 필요한 정보만 먼저 보여줍니다.
+                외출 전에 가장 먼저 보면 좋은 정보만 압축했습니다. 기온, 비, 체감 포인트를 빠르게 확인할 수 있습니다.
               </p>
             </div>
             <a class="section-link" href="#forecast">7일 예보로 이동</a>
           </div>
+
           <div class="overview-grid">
             <article class="info-card">
-              <strong>25~26°C</strong>
-              <span>낮에는 반팔이 가능하지만, 한여름처럼 무겁지는 않습니다.</span>
+              <strong>25~28°C</strong>
+              <span>낮에는 비교적 덥지만, 극단적으로 무덥지 않아 가벼운 옷차림이 잘 맞습니다.</span>
             </article>
             <article class="info-card">
-              <strong>15~18°C</strong>
-              <span>아침과 저녁은 얇은 겉옷이 있으면 훨씬 편합니다.</span>
+              <strong>17~20°C</strong>
+              <span>저녁에는 생각보다 선선해질 수 있어 얇은 겉옷이 있으면 편합니다.</span>
             </article>
             <article class="info-card">
               <strong>3일</strong>
-              <span>소나기와 산발적인 비가 있어 우산을 챙기는 쪽이 안전합니다.</span>
+              <span>비 예보가 있는 날이 있어, 방수와 신발 준비를 함께 보는 것이 좋습니다.</span>
             </article>
             <article class="info-card">
-              <strong>반팔 + 겉옷</strong>
-              <span>기본은 가벼운 상의, 필요할 때만 얇게 덧입는 방식이 좋습니다.</span>
+              <strong>겹쳐 입기</strong>
+              <span>하루 전체를 기준으로 보면, 한 벌보다 두 겹으로 조절 가능한 구성이 더 실용적입니다.</span>
             </article>
           </div>
         </div>
@@ -900,8 +916,23 @@
             <div>
               <h2 class="section-title">7일 예보</h2>
               <p class="section-subtitle">
-                카드를 눌러보면 그날의 옷차림 추천이 오른쪽에 바뀝니다.
+                카드를 눌러 날마다 다른 날씨와 옷차림 추천을 확인하세요. 오른쪽 패널에는 선택한 날의 요약이 표시됩니다.
               </p>
+            </div>
+          </div>
+
+          <div class="forecast-strip" aria-label="7일 예보 요약">
+            <div class="forecast-flag">
+              <span class="forecast-flag-label">오늘 상태</span>
+              <span class="forecast-flag-value" id="forecastTodayLabel">맑다가 오후에 구름이 늘어남</span>
+            </div>
+            <div class="forecast-flag">
+              <span class="forecast-flag-label">비 오는 날</span>
+              <span class="forecast-flag-value" id="forecastRainLabel">3일</span>
+            </div>
+            <div class="forecast-flag">
+              <span class="forecast-flag-label">오늘 추천 옷차림</span>
+              <span class="forecast-flag-value" id="forecastOutfitLabel">반팔 + 얇은 셔츠 + 가벼운 신발</span>
             </div>
           </div>
 
@@ -915,26 +946,26 @@
                 <p class="detail-day" id="detailDay">오늘</p>
                 <span class="detail-badge" id="detailBadge">현재 선택</span>
               </div>
-              <p class="detail-weather" id="detailWeather">소나기</p>
+              <p class="detail-weather" id="detailWeather">맑음</p>
 
               <div class="detail-stats">
                 <div class="statbox">
-                  <span>낮 / 밤 기온</span>
-                  <strong id="detailTemp">25°C / 18°C</strong>
+                  <span>최고 / 최저 기온</span>
+                  <strong id="detailTemp">26°C / 18°C</strong>
                 </div>
                 <div class="statbox">
-                  <span>강수 가능성</span>
-                  <strong id="detailRain">60%</strong>
+                  <span>비 올 확률</span>
+                  <strong id="detailRain">30%</strong>
                 </div>
               </div>
 
               <p class="detail-copy" id="detailCopy">
-                오전과 밤에 비가 올 수 있어서 우산을 꼭 챙기는 게 좋습니다.
+                낮에는 가볍고, 저녁에는 얇은 겉옷이 있으면 좋은 하루입니다.
               </p>
 
               <div class="outfit-box">
                 <h3>옷차림 추천</h3>
-                <p id="detailOutfit">반팔 + 얇은 방수 재킷 + 접이식 우산</p>
+                <p id="detailOutfit">반팔 + 얇은 셔츠 + 가벼운 신발</p>
               </div>
             </aside>
           </div>
@@ -947,7 +978,7 @@
             <div>
               <h2 class="section-title">기온별 옷차림 가이드</h2>
               <p class="section-subtitle">
-                날씨가 애매할 때는 기온대만 기억해도 옷 고르기가 쉬워집니다.
+                기온대별로 옷을 어떻게 맞추면 좋을지 간단하게 정리했습니다. 날씨가 흔들릴 때 기준점으로 쓰기 좋습니다.
               </p>
             </div>
           </div>
@@ -956,18 +987,18 @@
             <article class="guide-card">
               <div class="guide-icon">☀</div>
               <h3>26°C 이상</h3>
-              <p>덥게 느껴질 수 있어서 통풍이 잘 되는 옷이 좋아요.</p>
+              <p>한낮에 덥게 느껴질 수 있어 시원하게 입되, 실내 냉방까지 고려하면 좋습니다.</p>
               <ul class="guide-list">
                 <li>반팔, 린넨 셔츠</li>
-                <li>가벼운 바지나 치마</li>
-                <li>물병, 모자 챙기기</li>
+                <li>가벼운 바지 또는 반바지</li>
+                <li>물, 선글라스, 모자</li>
               </ul>
             </article>
 
             <article class="guide-card">
-              <div class="guide-icon">⛅</div>
+              <div class="guide-icon">🌤</div>
               <h3>23~25°C</h3>
-              <p>낮엔 괜찮지만 실내 에어컨이나 저녁 바람을 생각하면 한 겹이 더 좋습니다.</p>
+              <p>낮에는 편하지만 저녁엔 조금 선선할 수 있어서 얇은 겉옷이 있으면 좋습니다.</p>
               <ul class="guide-list">
                 <li>반팔 + 얇은 셔츠</li>
                 <li>가벼운 운동화</li>
@@ -978,22 +1009,22 @@
             <article class="guide-card">
               <div class="guide-icon">🌙</div>
               <h3>18~22°C</h3>
-              <p>아침저녁이 선선해서 얇은 겉옷이 있으면 훨씬 편합니다.</p>
+              <p>아침이나 밤에는 서늘할 수 있어 바람을 막아줄 옷을 같이 준비하세요.</p>
               <ul class="guide-list">
-                <li>긴팔 또는 얇은 니트</li>
-                <li>바람막이</li>
-                <li>저녁 산책용 한 겹</li>
+                <li>얇은 긴팔 또는 셔츠</li>
+                <li>바람막이 또는 가디건</li>
+                <li>긴 바지</li>
               </ul>
             </article>
 
             <article class="guide-card">
               <div class="guide-icon">☂</div>
-              <h3>비 오는 날</h3>
-              <p>비 소식이 보이면 신발과 가방까지 조금 더 신경 쓰면 좋아요.</p>
+              <h3>비가 오는 날</h3>
+              <p>비 소식이 보이면 우산만이 아니라, 신발과 겉옷도 함께 생각하는 편이 좋습니다.</p>
               <ul class="guide-list">
                 <li>접이식 우산</li>
-                <li>방수 재질 아우터</li>
-                <li>미끄럼 덜한 신발</li>
+                <li>방수되는 겉옷</li>
+                <li>미끄럽지 않은 신발</li>
               </ul>
             </article>
           </div>
@@ -1004,9 +1035,9 @@
         <div class="container">
           <div class="section-head">
             <div>
-              <h2 class="section-title">오늘 준비물 체크리스트</h2>
+              <h2 class="section-title">오늘의 준비물 리스트</h2>
               <p class="section-subtitle">
-                외출 전에 이것만 보고 나가도 크게 실패하지 않습니다.
+                수원 날씨를 기준으로, 외출 전에 바로 챙기면 좋은 물건만 보기 쉽게 정리했습니다.
               </p>
             </div>
           </div>
@@ -1014,31 +1045,31 @@
           <div class="check-grid">
             <article class="check-card">
               <div class="check-icon">1</div>
-              <h3>우산</h3>
-              <p>이번 주는 비가 섞인 날이 있어서 접이식 우산 하나가 제일 효율적입니다.</p>
+              <h3>비가 올 때 먼저 챙길 것</h3>
+              <p>비가 오거나 내릴 가능성이 있으면, 외출 전 방수와 발 편한 준비부터 확인하세요.</p>
               <ul class="check-list">
-                <li>가방에 넣기 쉬운 크기</li>
-                <li>오전에 비가 오면 필수</li>
+                <li>접이식 우산 또는 가벼운 우비</li>
+                <li>미끄럽지 않은 신발</li>
               </ul>
             </article>
 
             <article class="check-card">
               <div class="check-icon">2</div>
-              <h3>얇은 겉옷</h3>
-              <p>낮에는 괜찮아도 저녁엔 살짝 서늘해질 수 있습니다.</p>
+              <h3>기온 차가 클 때 챙길 것</h3>
+              <p>낮과 밤의 체감이 다르면, 벗고 입기 쉬운 겉옷을 하나 더 두는 것이 좋습니다.</p>
               <ul class="check-list">
-                <li>가디건, 셔츠, 바람막이</li>
-                <li>실내 냉방 대비</li>
+                <li>얇은 가디건 또는 바람막이</li>
+                <li>실내외 온도차에 맞는 얇은 이너</li>
               </ul>
             </article>
 
             <article class="check-card">
               <div class="check-icon">3</div>
-              <h3>편한 신발</h3>
-              <p>비가 오는 날엔 미끄럼을 줄여주는 신발이 더 안전합니다.</p>
+              <h3>장시간 외출 전 체크할 것</h3>
+              <p>오래 밖에 있어야 한다면, 하루 종일 불편하지 않은 조합을 먼저 골라 두세요.</p>
               <ul class="check-list">
-                <li>방수 또는 발이 편한 운동화</li>
-                <li>장시간 걸어도 부담 적음</li>
+                <li>여분의 마스크 또는 손수건</li>
+                <li>물병, 보조배터리, 작은 파우치</li>
               </ul>
             </article>
           </div>
@@ -1049,16 +1080,15 @@
         <div class="container">
           <div class="cta-box">
             <div>
-              <h2>외출 전에 딱 30초만 확인하세요</h2>
+              <h2>외출 전에 30초만 확인하세요</h2>
               <p>
-                오늘이 비 오는 날인지, 오후에 더워지는지, 저녁에 겉옷이 필요한지
-                이 페이지 한 장으로 빠르게 판단할 수 있습니다.
+                오늘의 비 소식, 낮과 밤의 온도 차이, 준비물을 한 번에 보면 아침 준비가 훨씬 쉬워집니다.
               </p>
             </div>
             <div class="cta-stack">
-              <div class="cta-note">1. 비 가능성이 높으면 우산을 먼저 챙기기</div>
-              <div class="cta-note">2. 낮 기온이 25°C 전후면 반팔 + 얇은 겉옷이 무난함</div>
-              <div class="cta-note">3. 저녁이 16°C 안팎이면 얇은 가디건이 있으면 좋음</div>
+              <div class="cta-note">1. 비 가능성이 높으면 우산부터 챙기기</div>
+              <div class="cta-note">2. 기온 차가 7°C 이상이면 얇은 겉옷 추가</div>
+              <div class="cta-note">3. 밤이 18°C 아래로 내려가면 긴팔을 고려</div>
             </div>
           </div>
         </div>
@@ -1070,10 +1100,10 @@
         <div class="footer-box">
           <div>
             <strong style="color: var(--text); display:block; margin-bottom: 6px;">수원 날씨 가이드</strong>
-            <span>수원 일주일 날씨와 옷차림 추천을 한 화면에 정리한 단일 HTML 페이지</span>
+            <span>수원 날씨와 옷차림 추천을 보기 좋게 정리한 단일 HTML 페이지</span>
           </div>
           <div class="footer-links" aria-label="푸터 링크">
-            <a href="#overview">핵심</a>
+            <a href="#overview">개요</a>
             <a href="#forecast">7일 예보</a>
             <a href="#guide">옷차림</a>
             <a href="#checklist">준비물</a>
@@ -1087,80 +1117,80 @@
     const forecast = [
       {
         day: "오늘",
-        weather: "소나기",
-        icon: "🌧️",
-        high: 25,
+        weather: "맑다가 오후에 구름이 늘어남",
+        icon: "☀️",
+        high: 26,
         low: 18,
-        rain: 60,
-        summary: "오전과 밤에 비가 올 수 있어요.",
-        outfit: "반팔 + 얇은 방수 재킷 + 접이식 우산",
-        copy: "이날은 우산이 가장 중요합니다. 낮엔 괜찮아도 갑자기 비가 올 수 있어요.",
+        rain: 30,
+        summary: "낮에는 선선하지만 저녁에 바람이 느껴질 수 있습니다.",
+        outfit: "반팔 + 얇은 셔츠 + 가벼운 신발",
+        copy: "하루 전체를 보면 덥지도 춥지도 않은 편이라, 겹쳐 입기 쉬운 옷이 가장 편합니다.",
       },
       {
         day: "내일",
-        weather: "구름 조금",
+        weather: "구름 조금, 바람은 약한 편",
         icon: "⛅",
-        high: 26,
-        low: 17,
-        rain: 24,
-        summary: "낮엔 덥지 않지만 바람이 살짝 느껴집니다.",
-        outfit: "반팔 + 얇은 셔츠 + 가벼운 운동화",
-        copy: "비는 적지만 아침저녁 기온차가 있어 얇은 겉옷이 있으면 편합니다.",
+        high: 27,
+        low: 18,
+        rain: 20,
+        summary: "낮에는 활동하기 좋고, 실내 냉방만 조금 주의하면 됩니다.",
+        outfit: "반팔 + 얇은 가디건",
+        copy: "실외에서는 가볍게, 실내에서는 얇은 겉옷으로 온도를 맞추는 구성이 좋습니다.",
       },
       {
         day: "+2일",
-        weather: "산발적 소나기",
-        icon: "🌦️",
-        high: 26,
+        weather: "오후에 비 가능성 높음",
+        icon: "🌧️",
+        high: 25,
         low: 17,
-        rain: 36,
-        summary: "가끔 비가 지나가니 이동 동선을 짧게 잡으면 좋아요.",
-        outfit: "통기성 좋은 상의 + 우산 + 방수 신발",
-        copy: "외출이 길다면 방수 기능이 있는 신발이나 양말 여분을 생각해보세요.",
+        rain: 60,
+        summary: "외출한다면 우산과 방수 신발 준비가 중요합니다.",
+        outfit: "얇은 긴팔 + 우산 + 방수 겉옷",
+        copy: "비가 올 가능성이 높아 이동이 잦다면, 신발이 덜 젖는 조합을 먼저 고르세요.",
       },
       {
         day: "+3일",
-        weather: "구름 많음",
-        icon: "☁️",
-        high: 25,
-        low: 16,
-        rain: 24,
-        summary: "대체로 무난한 날씨라 활동하기 괜찮습니다.",
-        outfit: "반팔 + 얇은 가디건",
-        copy: "낮엔 괜찮지만 실내 냉방 때문에 겉옷이 있으면 더 편합니다.",
+        weather: "흐림, 간헐적으로 소나기",
+        icon: "🌦️",
+        high: 24,
+        low: 17,
+        rain: 45,
+        summary: "잠깐씩 비가 내릴 수 있어 가벼운 방수가 있으면 좋습니다.",
+        outfit: "반팔 + 바람막이 + 접이식 우산",
+        copy: "짧은 거리라도 비를 맞기 쉬운 날이라, 겉옷보다는 방수 준비가 더 실용적입니다.",
       },
       {
         day: "+4일",
-        weather: "간헐적 소나기",
-        icon: "🌧️",
-        high: 25,
-        low: 16,
-        rain: 33,
-        summary: "비가 갑자기 올 수 있어 우산이 있으면 마음이 편합니다.",
-        outfit: "얇은 재킷 + 접이식 우산 + 편한 신발",
-        copy: "출퇴근이나 등하교처럼 이동이 많으면 우산과 겉옷을 함께 챙기세요.",
+        weather: "맑음, 습도는 조금 높음",
+        icon: "🌤️",
+        high: 28,
+        low: 19,
+        rain: 10,
+        summary: "가장 더운 날에 가까워 가벼운 옷차림이 편합니다.",
+        outfit: "반팔 + 통기성 좋은 바지",
+        copy: "낮 기온이 올라가므로 땀이 빨리 마르는 소재를 고르면 더 편합니다.",
       },
       {
         day: "+5일",
-        weather: "구름 조금",
-        icon: "⛅",
+        weather: "구름 많고 밤에는 선선함",
+        icon: "🌥️",
         high: 25,
-        low: 16,
-        rain: 16,
-        summary: "비 걱정은 조금 줄고, 기온도 무난한 편입니다.",
-        outfit: "반팔 + 얇은 셔츠 또는 카디건",
-        copy: "주간 활동이나 산책하기에 부담이 적은 조합입니다.",
+        low: 18,
+        rain: 15,
+        summary: "낮에는 괜찮지만 저녁 외출이 있다면 겉옷이 좋습니다.",
+        outfit: "반팔 + 얇은 셔츠",
+        copy: "실내외 온도 차가 느껴질 수 있으니, 벗었다 입기 쉬운 옷이 유리합니다.",
       },
       {
         day: "+6일",
-        weather: "구름 조금",
-        icon: "⛅",
-        high: 25,
-        low: 15,
+        weather: "가끔 맑음, 아침은 조금 서늘함",
+        icon: "🌤️",
+        high: 24,
+        low: 17,
         rain: 10,
-        summary: "이번 주에서 가장 안정적인 날에 가깝습니다.",
-        outfit: "반팔 + 얇은 겉옷(아침 저녁용)",
-        copy: "낮은 편하지만 아침저녁은 선선하니 얇은 외투가 있으면 좋아요.",
+        summary: "아침과 저녁만 잘 대비하면 무난한 하루입니다.",
+        outfit: "얇은 긴팔 + 얇은 겉옷",
+        copy: "가벼운 겉옷 하나면 하루 내내 편하게 지낼 수 있는 구성입니다.",
       },
     ];
 
@@ -1173,21 +1203,33 @@
     const detailOutfit = document.getElementById("detailOutfit");
     const todayOutfit = document.getElementById("todayOutfit");
     const weekSummary = document.getElementById("weekSummary");
+    const forecastTodayLabel = document.getElementById("forecastTodayLabel");
+    const forecastRainLabel = document.getElementById("forecastRainLabel");
+    const forecastOutfitLabel = document.getElementById("forecastOutfitLabel");
 
     function outfitLabel(day) {
-      if (day.rain >= 30) return "우산 + 얇은 방수 아우터";
-      if (day.high >= 26) return "반팔 + 통기성 좋은 옷 + 얇은 겉옷";
-      if (day.high >= 23) return "반팔 + 얇은 셔츠";
-      return "긴팔 + 가벼운 겉옷";
+      if (day.rain >= 40) return "우산 + 방수 겉옷 + 미끄럽지 않은 신발";
+      if (day.high >= 27) return "반팔 + 통기성 좋은 하의 + 가벼운 신발";
+      if (day.high >= 24) return "반팔 + 얇은 셔츠 + 얇은 가디건";
+      return "얇은 긴팔 + 겹쳐 입기 쉬운 겉옷";
+    }
+
+    function tagLabel(day) {
+      if (day.rain >= 40) return "우산 필요";
+      if (day.high >= 27) return "한낮 더움";
+      if (day.high >= 24) return "무난한 하루";
+      return "아침 저녁 서늘";
     }
 
     function renderSummary() {
       const highs = forecast.map((item) => item.high);
       const lows = forecast.map((item) => item.low);
       const rainDays = forecast.filter((item) => item.rain >= 30).length;
-      const summary = `낮 최고 ${Math.max(...highs)}°C, 밤 최저 ${Math.min(...lows)}°C. 비 가능성이 큰 날은 ${rainDays}일이라 우산을 같이 챙기는 게 좋습니다.`;
-      weekSummary.textContent = summary;
+      weekSummary.textContent = `이번 주는 최고 ${Math.max(...highs)}°C, 최저 ${Math.min(...lows)}°C 정도로 움직이고, 비 가능성이 있는 날은 ${rainDays}일입니다.`;
       todayOutfit.textContent = outfitLabel(forecast[0]);
+      forecastTodayLabel.textContent = forecast[0].weather;
+      forecastRainLabel.textContent = `${rainDays}일`;
+      forecastOutfitLabel.textContent = outfitLabel(forecast[0]);
     }
 
     function renderDetail(item) {
@@ -1215,19 +1257,18 @@
       button.className = "forecast-card";
       button.setAttribute("aria-pressed", "false");
       button.innerHTML = `
-        <div class="forecast-top">
-          <div>
-            <div class="forecast-day">${item.day}</div>
-            <div class="forecast-weather">${item.icon} ${item.weather}</div>
-          </div>
+        <div class="forecast-main">
+          <div class="forecast-day">${item.day}</div>
           <div class="forecast-icon" aria-hidden="true">${item.icon}</div>
+          <div class="forecast-weather">${item.weather}</div>
+          <div class="forecast-tag">${item.summary}</div>
         </div>
         <div class="forecast-meta">
-          <span class="meta">낮 ${item.high}°C</span>
-          <span class="meta">밤 ${item.low}°C</span>
-          <span class="meta">강수 ${item.rain}%</span>
+          <span class="meta">최고 ${item.high}°C</span>
+          <span class="meta">최저 ${item.low}°C</span>
+          <span class="meta">비 ${item.rain}%</span>
+          <span class="meta">${tagLabel(item)}</span>
         </div>
-        <p>${item.summary}</p>
       `;
 
       button.addEventListener("click", () => {

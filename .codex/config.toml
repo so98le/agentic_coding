@@ -51,3 +51,21 @@ max_depth = 1
 # 대표적인 다른 값은 `600`이나 `3600`이며, 짧게 잡으면 응답성이 좋아지고 길게 잡으면 대형 작업이 덜 끊깁니다.
 # 값을 높이면 오래 걸리는 작업을 더 잘 버티지만 대기 시간이 늘고, 낮추면 빠르게 실패를 감지할 수 있습니다.
 job_max_runtime_seconds = 1800
+
+[mcp_servers.context7]
+command = "npx"
+args = ["-y", "@upstash/context7-mcp"]
+startup_timeout_sec = 20
+required = false
+
+[mcp_servers.firecrawl]
+command = "powershell.exe"
+args = ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ".codex/mcp/firecrawl.ps1"]
+startup_timeout_sec = 20
+required = false
+
+[mcp_servers.playwright]
+command = "npx"
+args = ["-y", "@playwright/mcp@latest"]
+startup_timeout_sec = 20
+required = false
