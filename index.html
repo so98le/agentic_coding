@@ -3,50 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>시네마 셀렉트 | 영화 추천 플랫폼</title>
+  <title>수원 일주일 날씨와 옷차림 가이드</title>
   <style>
     :root {
       --bg: #07111f;
-      --bg-elevated: #0d1728;
-      --bg-soft: #111c31;
-      --card: rgba(16, 26, 44, 0.88);
-      --card-border: rgba(255, 255, 255, 0.08);
-      --text: #f5f7fb;
-      --muted: #a9b4c8;
-      --accent: #ff4d5f;
-      --accent-2: #f5c451;
-      --accent-3: #4cc9f0;
-      --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-      --radius-xl: 28px;
+      --bg-soft: #0f1a2f;
+      --panel: rgba(15, 26, 47, 0.86);
+      --panel-strong: rgba(19, 32, 58, 0.94);
+      --card: rgba(17, 28, 50, 0.92);
+      --line: rgba(255, 255, 255, 0.09);
+      --text: #f4f7fb;
+      --muted: #a8b4c8;
+      --accent: #68d5ff;
+      --accent-2: #ffd36b;
+      --accent-3: #ff8f70;
+      --good: #7ef0b6;
+      --shadow: 0 28px 60px rgba(0, 0, 0, 0.34);
+      --radius-xl: 30px;
       --radius-lg: 22px;
       --radius-md: 16px;
       --max-width: 1180px;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
       min-height: 100vh;
-      background:
-        radial-gradient(circle at top left, rgba(255, 77, 95, 0.16), transparent 30%),
-        radial-gradient(circle at top right, rgba(76, 201, 240, 0.14), transparent 24%),
-        linear-gradient(180deg, #050b14 0%, #07111f 36%, #050b14 100%);
       color: var(--text);
       font-family: "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", Arial, sans-serif;
-      line-height: 1.5;
+      background:
+        radial-gradient(circle at top left, rgba(104, 213, 255, 0.16), transparent 30%),
+        radial-gradient(circle at top right, rgba(255, 211, 107, 0.12), transparent 26%),
+        linear-gradient(180deg, #050a14 0%, #07111f 35%, #050a14 100%);
+      line-height: 1.55;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
 
     .page-shell {
       position: relative;
@@ -57,12 +52,12 @@
       position: fixed;
       inset: 0;
       pointer-events: none;
-      opacity: 0.08;
+      opacity: 0.06;
       background-image:
-        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+        linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
       background-size: 28px 28px;
-      mask-image: radial-gradient(circle at center, black 58%, transparent 100%);
+      mask-image: radial-gradient(circle at center, black 60%, transparent 100%);
     }
 
     .container {
@@ -73,9 +68,9 @@
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 40;
       backdrop-filter: blur(18px);
-      background: linear-gradient(180deg, rgba(5, 11, 20, 0.88), rgba(5, 11, 20, 0.66));
+      background: linear-gradient(180deg, rgba(5, 10, 20, 0.94), rgba(5, 10, 20, 0.72));
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
@@ -92,18 +87,19 @@
       align-items: center;
       gap: 12px;
       font-weight: 800;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
+      font-size: 1rem;
     }
 
     .brand-mark {
       width: 42px;
       height: 42px;
+      border-radius: 14px;
       display: grid;
       place-items: center;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--accent) 0%, #ff7a59 100%);
-      box-shadow: 0 10px 30px rgba(255, 77, 95, 0.35);
-      color: white;
+      color: #07111f;
+      background: linear-gradient(135deg, var(--accent) 0%, #8df0ff 100%);
+      box-shadow: 0 14px 30px rgba(104, 213, 255, 0.24);
     }
 
     .nav {
@@ -144,70 +140,67 @@
     }
 
     .hero {
-      padding: 28px 0 24px;
+      padding: 30px 0 14px;
     }
 
-    .hero-panel {
-      position: relative;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: var(--radius-xl);
-      background:
-        linear-gradient(120deg, rgba(7, 17, 31, 0.96) 14%, rgba(7, 17, 31, 0.44) 58%, rgba(7, 17, 31, 0.96) 100%),
-        radial-gradient(circle at 80% 20%, rgba(255, 77, 95, 0.32), transparent 18%),
-        radial-gradient(circle at 88% 50%, rgba(76, 201, 240, 0.22), transparent 18%),
-        linear-gradient(135deg, #111827, #1f2937 65%, #0f172a);
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .hero-copy,
+    .hero-panel,
+    .section-panel,
+    .info-card,
+    .forecast-card,
+    .guide-card,
+    .check-card {
+      border: 1px solid var(--line);
       box-shadow: var(--shadow);
-      min-height: 560px;
-      display: grid;
-      align-items: end;
+      backdrop-filter: blur(16px);
     }
 
-    .hero-panel::before {
-      content: "";
-      position: absolute;
-      inset: 0;
+    .hero-copy {
       background:
-        linear-gradient(180deg, transparent 0%, rgba(5, 11, 20, 0.2) 42%, rgba(5, 11, 20, 0.88) 100%);
-      pointer-events: none;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(290px, 0.8fr);
-      gap: 32px;
-      padding: 56px;
-      align-items: end;
+        linear-gradient(135deg, rgba(13, 23, 42, 0.96), rgba(13, 23, 42, 0.8)),
+        radial-gradient(circle at top right, rgba(104, 213, 255, 0.16), transparent 28%);
+      border-radius: var(--radius-xl);
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 420px;
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 18px;
-      padding: 9px 14px;
+      align-self: flex-start;
+      margin-bottom: 14px;
+      padding: 8px 12px;
       border-radius: 999px;
-      color: #ffd5da;
-      background: rgba(255, 77, 95, 0.12);
-      border: 1px solid rgba(255, 77, 95, 0.22);
-      font-size: 0.9rem;
+      background: rgba(104, 213, 255, 0.12);
+      color: #caefff;
+      border: 1px solid rgba(104, 213, 255, 0.18);
+      font-size: 0.85rem;
       font-weight: 700;
     }
 
     .hero-title {
-      margin: 0 0 18px;
-      font-size: clamp(2.7rem, 7vw, 5.4rem);
-      line-height: 0.95;
-      letter-spacing: -0.04em;
-      max-width: 10ch;
+      margin: 0;
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      line-height: 0.96;
+      letter-spacing: -0.05em;
+      max-width: 11ch;
     }
 
-    .hero-copy {
-      max-width: 60ch;
-      margin: 0 0 26px;
-      color: #d7deeb;
+    .hero-copy p {
+      max-width: 58ch;
+      margin: 18px 0 0;
+      color: #dbe4f2;
       font-size: 1.05rem;
     }
 
@@ -215,7 +208,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 24px;
+      margin-top: 24px;
     }
 
     .btn {
@@ -223,25 +216,11 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      padding: 14px 20px;
+      padding: 13px 18px;
       border-radius: 14px;
+      font-weight: 800;
       border: 1px solid transparent;
-      font-weight: 700;
-      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease, border-color 180ms ease;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      color: #12070a;
-      background: linear-gradient(135deg, #ffd56a, #ff8a5c);
-      box-shadow: 0 12px 32px rgba(255, 138, 92, 0.25);
-    }
-
-    .btn-secondary {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(10px);
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background 180ms ease;
     }
 
     .btn:hover,
@@ -249,77 +228,92 @@
       transform: translateY(-2px);
     }
 
-    .hero-meta {
-      display: grid;
-      gap: 14px;
-      align-content: end;
+    .btn-primary {
+      color: #0b111c;
+      background: linear-gradient(135deg, #ffe074, #7df0bf);
+      box-shadow: 0 14px 36px rgba(125, 240, 191, 0.18);
     }
 
-    .stats-grid {
+    .btn-secondary {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-panel {
+      border-radius: var(--radius-xl);
+      background:
+        linear-gradient(180deg, rgba(17, 28, 50, 0.96), rgba(10, 18, 32, 0.9)),
+        radial-gradient(circle at 20% 20%, rgba(255, 211, 107, 0.14), transparent 22%),
+        radial-gradient(circle at 78% 28%, rgba(104, 213, 255, 0.18), transparent 20%);
+      padding: 24px;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      min-height: 420px;
+    }
+
+    .hero-summary {
+      border-radius: 24px;
+      background: rgba(7, 13, 24, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 20px;
+    }
+
+    .hero-summary h2 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+    }
+
+    .hero-summary p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .hero-clue {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
 
-    .stat {
-      padding: 16px;
+    .clue {
       border-radius: 18px;
-      background: rgba(10, 18, 32, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 14px;
     }
 
-    .stat strong {
+    .clue strong {
       display: block;
-      font-size: 1.3rem;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
+      font-size: 1.2rem;
     }
 
-    .stat span {
+    .clue span {
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
-    .movie-preview {
-      border-radius: 24px;
-      overflow: hidden;
-      min-height: 340px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background:
-        linear-gradient(180deg, rgba(10, 15, 28, 0.2), rgba(10, 15, 28, 0.72)),
-        radial-gradient(circle at 30% 25%, rgba(255, 77, 95, 0.5), transparent 24%),
-        radial-gradient(circle at 70% 30%, rgba(76, 201, 240, 0.38), transparent 22%),
-        linear-gradient(135deg, #101827, #1e293b 55%, #09111d);
+    .pill-row {
       display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 24px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
     }
 
-    .poster-tag {
-      align-self: flex-start;
-      padding: 8px 12px;
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      color: #fff;
-      font-size: 0.85rem;
-      margin-bottom: 14px;
-    }
-
-    .movie-preview h2 {
-      margin: 0 0 8px;
-      font-size: 1.7rem;
-    }
-
-    .movie-preview p {
-      margin: 0;
-      color: #d5deea;
+      background: rgba(255, 255, 255, 0.06);
+      color: #eaf1fb;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.84rem;
     }
 
     .section {
-      padding: 18px 0 26px;
+      padding: 16px 0 18px;
     }
 
     .section-head {
@@ -327,284 +321,374 @@
       align-items: end;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .section-title {
       margin: 0;
-      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-size: clamp(1.45rem, 3vw, 2.2rem);
       letter-spacing: -0.03em;
     }
 
     .section-subtitle {
-      margin: 4px 0 0;
+      margin: 6px 0 0;
+      max-width: 64ch;
       color: var(--muted);
-      max-width: 62ch;
     }
 
     .section-link {
-      color: #ffe18a;
+      color: #ffe28f;
       font-weight: 700;
       white-space: nowrap;
     }
 
-    .card-grid {
+    .overview-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
+      gap: 14px;
     }
 
-    .movie-card,
-    .genre-card,
-    .today-card {
-      position: relative;
-      overflow: hidden;
+    .info-card {
       border-radius: var(--radius-lg);
       background: var(--card);
-      border: 1px solid var(--card-border);
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.2);
-      backdrop-filter: blur(14px);
-      transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
-    }
-
-    .movie-card:hover,
-    .movie-card:focus-within,
-    .genre-card:hover,
-    .today-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 26px 58px rgba(0, 0, 0, 0.34);
-      border-color: rgba(255, 255, 255, 0.16);
-    }
-
-    .movie-poster {
-      position: relative;
-      min-height: 220px;
       padding: 18px;
+      min-height: 140px;
+      display: grid;
+      align-content: space-between;
+      transition: transform 180ms ease, border-color 180ms ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .info-card strong {
+      display: block;
+      font-size: 1.8rem;
+      margin-bottom: 4px;
+      letter-spacing: -0.03em;
+    }
+
+    .info-card span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .panel-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .section-panel {
+      border-radius: var(--radius-xl);
+      background: var(--panel);
+      padding: 20px;
+    }
+
+    .forecast-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .forecast-card {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      border-radius: 20px;
+      background:
+        linear-gradient(135deg, rgba(24, 38, 66, 0.98), rgba(12, 18, 33, 0.95)),
+        radial-gradient(circle at top right, rgba(104, 213, 255, 0.08), transparent 25%);
+      padding: 16px;
+      cursor: pointer;
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .forecast-card:hover,
+    .forecast-card:focus-visible,
+    .forecast-card.is-active {
+      transform: translateY(-4px);
+      border-color: rgba(104, 213, 255, 0.4);
+      box-shadow: 0 24px 42px rgba(0, 0, 0, 0.24);
+    }
+
+    .forecast-top {
       display: flex;
-      flex-direction: column;
+      align-items: flex-start;
       justify-content: space-between;
-      background: linear-gradient(135deg, var(--poster-a), var(--poster-b));
+      gap: 12px;
+      margin-bottom: 12px;
     }
 
-    .poster-chip {
-      align-self: flex-start;
-      padding: 7px 11px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-
-    .rating {
-      align-self: flex-end;
-      padding: 7px 11px;
-      border-radius: 999px;
-      background: rgba(5, 11, 20, 0.52);
-      color: #fff7c9;
+    .forecast-day {
       font-weight: 800;
+      font-size: 1rem;
     }
 
-    .movie-body {
-      padding: 18px;
+    .forecast-icon {
+      font-size: 1.6rem;
     }
 
-    .movie-body h3,
-    .genre-card h3,
-    .today-card h3 {
-      margin: 0 0 8px;
-      font-size: 1.08rem;
+    .forecast-weather {
+      color: #dbe4f1;
+      font-weight: 700;
+      margin-bottom: 10px;
     }
 
-    .movie-meta {
+    .forecast-meta {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 12px;
     }
 
-    .meta-pill {
-      padding: 6px 10px;
+    .meta {
+      padding: 6px 9px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      color: #dde5f4;
+      background: rgba(255, 255, 255, 0.05);
+      color: #dce6f5;
       font-size: 0.82rem;
     }
 
-    .movie-body p,
-    .genre-card p,
-    .today-card p {
+    .forecast-card p {
       margin: 0;
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
 
-    .genre-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+    .detail-card {
+      position: sticky;
+      top: 96px;
     }
 
-    .genre-card {
-      padding: 20px;
-      min-height: 220px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .genre-head {
+    .detail-head {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 10px;
     }
 
-    .genre-icon {
+    .detail-day {
+      font-size: 1.6rem;
+      margin: 0;
+      letter-spacing: -0.03em;
+    }
+
+    .detail-badge {
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(255, 211, 107, 0.12);
+      border: 1px solid rgba(255, 211, 107, 0.18);
+      color: #ffe7a1;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+
+    .detail-weather {
+      font-size: 1.05rem;
+      color: #eaf1fb;
+      margin: 0 0 14px;
+    }
+
+    .detail-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .statbox {
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 14px;
+    }
+
+    .statbox span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-bottom: 6px;
+    }
+
+    .statbox strong {
+      font-size: 1.25rem;
+    }
+
+    .detail-copy {
+      margin: 0 0 14px;
+      color: #dbe4f1;
+    }
+
+    .outfit-box {
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(104, 213, 255, 0.12), rgba(255, 211, 107, 0.08));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 16px;
+    }
+
+    .outfit-box h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+    }
+
+    .outfit-box p {
+      margin: 0;
+      color: #edf3fb;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .guide-card,
+    .check-card {
+      border-radius: var(--radius-lg);
+      background: var(--card);
+      padding: 18px;
+      min-height: 200px;
+    }
+
+    .guide-icon,
+    .check-icon {
       width: 48px;
       height: 48px;
       border-radius: 16px;
       display: grid;
       place-items: center;
+      margin-bottom: 14px;
       font-size: 1.2rem;
-      color: #fff;
-      background: linear-gradient(135deg, var(--icon-a), var(--icon-b));
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      color: #06101f;
+      background: linear-gradient(135deg, #ffe074, #7ef0b6);
     }
 
-    .genre-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 18px;
+    .guide-card h3,
+    .check-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.06rem;
     }
 
-    .genre-tag {
-      padding: 7px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.07);
-      color: #e7edf7;
-      font-size: 0.82rem;
+    .guide-card p,
+    .check-card p {
+      margin: 0;
+      color: var(--muted);
     }
 
-    .today-layout {
+    .guide-list {
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
       display: grid;
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 8px;
+    }
+
+    .guide-list li {
+      display: flex;
+      gap: 8px;
+      color: #e8effa;
+      font-size: 0.92rem;
+    }
+
+    .guide-list li::before {
+      content: "•";
+      color: var(--accent);
+      flex: none;
+    }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .check-card {
+      min-height: 170px;
+    }
+
+    .check-list {
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .check-list li {
+      padding-left: 18px;
+      position: relative;
+      color: #eef4fd;
+    }
+
+    .check-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--good);
+      font-weight: 900;
+    }
+
+    .footer-cta {
+      padding: 12px 0 30px;
+    }
+
+    .cta-box {
+      border-radius: var(--radius-xl);
+      background:
+        linear-gradient(135deg, rgba(24, 38, 66, 0.96), rgba(13, 22, 40, 0.95)),
+        radial-gradient(circle at top right, rgba(255, 211, 107, 0.16), transparent 26%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
       gap: 18px;
     }
 
-    .today-card {
-      padding: 24px;
+    .cta-box h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      letter-spacing: -0.03em;
     }
 
-    .today-hero {
-      min-height: 420px;
+    .cta-box p {
+      margin: 0;
+      color: #d7e0ef;
+    }
+
+    .cta-stack {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      background:
-        linear-gradient(180deg, rgba(5, 11, 20, 0.12), rgba(5, 11, 20, 0.88)),
-        radial-gradient(circle at 20% 20%, rgba(255, 77, 95, 0.38), transparent 24%),
-        radial-gradient(circle at 78% 28%, rgba(76, 201, 240, 0.28), transparent 20%),
-        linear-gradient(135deg, #1a2340, #111827 55%, #0a0f19);
+      gap: 10px;
+      justify-content: center;
     }
 
-    .today-badge {
-      display: inline-flex;
-      align-self: flex-start;
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: rgba(245, 196, 81, 0.14);
-      color: #ffe18a;
-      border: 1px solid rgba(245, 196, 81, 0.22);
-      font-weight: 700;
-      font-size: 0.88rem;
-    }
-
-    .today-details {
-      display: grid;
-      gap: 14px;
-    }
-
-    .today-kpis {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 18px;
-    }
-
-    .kpi {
-      padding: 14px;
+    .cta-note {
+      padding: 14px 16px;
       border-radius: 18px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .kpi strong {
-      display: block;
-      font-size: 1.1rem;
-      margin-bottom: 4px;
-    }
-
-    .kpi span {
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    .today-list {
-      display: grid;
-      gap: 14px;
-    }
-
-    .today-mini {
-      display: grid;
-      grid-template-columns: 84px minmax(0, 1fr);
-      gap: 14px;
-      align-items: center;
-      padding: 14px;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      transition: transform 180ms ease, border-color 180ms ease;
-    }
-
-    .today-mini:hover {
-      transform: translateX(6px);
-      border-color: rgba(255, 255, 255, 0.15);
-    }
-
-    .mini-poster {
-      height: 104px;
-      border-radius: 16px;
-      display: flex;
-      align-items: flex-end;
-      padding: 10px;
-      font-weight: 800;
-      background: linear-gradient(135deg, var(--mini-a), var(--mini-b));
-    }
-
-    .today-mini h4 {
-      margin: 0 0 6px;
-      font-size: 1rem;
-    }
-
-    .today-mini p {
-      margin: 0;
-      font-size: 0.9rem;
+      color: #eaf0fb;
     }
 
     footer {
-      padding: 34px 0 42px;
+      padding: 0 0 40px;
       color: var(--muted);
     }
 
     .footer-box {
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding-top: 20px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      align-items: center;
     }
 
     .footer-links {
@@ -615,12 +699,6 @@
 
     .footer-links a:hover {
       color: var(--text);
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      animation: reveal 700ms ease forwards;
     }
 
     .sr-only {
@@ -635,30 +713,21 @@
       border: 0;
     }
 
-    .delay-1 { animation-delay: 120ms; }
-    .delay-2 { animation-delay: 220ms; }
-    .delay-3 { animation-delay: 320ms; }
-    .delay-4 { animation-delay: 420ms; }
-
-    @keyframes reveal {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
     @media (max-width: 1080px) {
-      .hero-content,
-      .today-layout {
+      .hero-grid,
+      .panel-shell,
+      .cta-box {
         grid-template-columns: 1fr;
       }
 
-      .card-grid {
+      .overview-grid,
+      .guide-grid,
+      .check-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      .genre-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+      .detail-card {
+        position: static;
       }
     }
 
@@ -678,23 +747,30 @@
         padding-top: 18px;
       }
 
-      .hero-panel {
-        min-height: auto;
+      .hero-copy,
+      .hero-panel,
+      .section-panel,
+      .guide-card,
+      .check-card,
+      .cta-box {
+        padding: 18px;
+        border-radius: 22px;
       }
 
-      .hero-content {
-        padding: 26px;
-      }
-
-      .stats-grid,
-      .today-kpis,
-      .card-grid,
-      .genre-grid {
+      .overview-grid,
+      .forecast-grid,
+      .guide-grid,
+      .check-grid {
         grid-template-columns: 1fr;
       }
 
-      .today-mini {
-        grid-template-columns: 72px minmax(0, 1fr);
+      .hero-clue,
+      .detail-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .forecast-card {
+        padding: 14px;
       }
     }
   </style>
@@ -705,289 +781,302 @@
 
     <header class="topbar">
       <div class="container topbar-inner">
-        <span class="sr-only">상단 네비게이션 바</span>
-        <a class="brand" href="#top" aria-label="시네마 셀렉트 홈으로 이동">
-          <span class="brand-mark">C</span>
-          <span>시네마 셀렉트</span>
+        <a class="brand" href="#top" aria-label="수원 날씨 가이드 홈">
+          <span class="brand-mark">S</span>
+          <span>수원 날씨 가이드</span>
         </a>
-        <nav class="nav" aria-label="주요 메뉴">
-          <a href="#popular">인기 영화</a>
-          <a href="#genres">장르 추천</a>
-          <a href="#today">오늘의 추천</a>
-          <a href="#footer">문의</a>
+        <nav class="nav" aria-label="주요 섹션">
+          <a href="#overview">핵심</a>
+          <a href="#forecast">7일 예보</a>
+          <a href="#guide">옷차림</a>
+          <a href="#checklist">준비물</a>
         </nav>
       </div>
     </header>
 
     <main id="top">
       <section class="hero">
-        <div class="container">
-          <div class="hero-panel reveal">
-            <div class="hero-content">
-              <div>
-                <div class="eyebrow">Netflix 스타일 · 오늘 뜨는 작품을 먼저 보여주는 메인 페이지</div>
-                <p style="margin: 0 0 14px; color: #ffe18a; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;">test</p>
-                <h1 class="hero-title">지금 가장 주목받는 영화를 한눈에 골라보세요</h1>
-                <p class="hero-copy">
-                  트렌드, 평점, 장르를 함께 보여줘서 처음 보는 사람도 바로 선택할 수 있게 구성했습니다.
-                  넷플릭스처럼 깔끔하지만, 영화 추천에 필요한 정보는 더 또렷하게 보이도록 정리했습니다.
-                </p>
-                <div class="hero-actions">
-                  <a class="btn btn-primary" href="#today">오늘 가장 뜨는 영화 보기</a>
-                  <a class="btn btn-secondary" href="#popular">인기 영화 둘러보기</a>
-                </div>
-                <div class="stats-grid">
-                  <div class="stat">
-                    <strong>1,200+</strong>
-                    <span>평점 높은 작품 모음</span>
-                  </div>
-                  <div class="stat">
-                    <strong>28개</strong>
-                    <span>트렌드 기준 큐레이션</span>
-                  </div>
-                  <div class="stat">
-                    <strong>98%</strong>
-                    <span>모바일 반응형 호환</span>
-                  </div>
-                </div>
-              </div>
-              <aside class="hero-meta">
-                <div class="movie-preview">
-                  <span class="poster-tag">Trending Now</span>
-                  <h2>밤의 경계선</h2>
-                  <p>
-                    강한 색감과 몰입감 있는 연출로 반응이 빠르게 모이는 작품.
-                    지금 가장 많이 선택되는 분위기를 메인에서 바로 확인할 수 있습니다.
-                  </p>
-                </div>
-              </aside>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="popular">
-        <div class="container">
-          <div class="section-head">
+        <div class="container hero-grid">
+          <div class="hero-copy">
             <div>
-              <h2 class="section-title">인기 영화 카드</h2>
-              <p class="section-subtitle">평점이 높은 작품 위주로 골라서, 처음 보는 사람도 실패 확률을 줄일 수 있게 했습니다.</p>
-            </div>
-            <a class="section-link" href="#today">오늘의 추천으로 이동</a>
-          </div>
-          <div class="card-grid">
-            <article class="movie-card reveal delay-1">
-              <div class="movie-poster" style="--poster-a:#8b5cf6;--poster-b:#1d4ed8;">
-                <span class="poster-chip">SF · 액션</span>
-                <span class="rating">9.6</span>
-              </div>
-              <div class="movie-body">
-                <h3>파편의 도시</h3>
-                <div class="movie-meta">
-                  <span class="meta-pill">2시간 14분</span>
-                  <span class="meta-pill">강한 몰입감</span>
-                </div>
-                <p>미래 도시를 배경으로 한 추적극. 빠른 전개와 선명한 세계관으로 높은 평가를 받았습니다.</p>
-              </div>
-            </article>
-
-            <article class="movie-card reveal delay-2">
-              <div class="movie-poster" style="--poster-a:#ef4444;--poster-b:#f97316;">
-                <span class="poster-chip">드라마</span>
-                <span class="rating">9.4</span>
-              </div>
-              <div class="movie-body">
-                <h3>두 번째 계절</h3>
-                <div class="movie-meta">
-                  <span class="meta-pill">감성</span>
-                  <span class="meta-pill">가족 서사</span>
-                </div>
-                <p>인물 간의 관계를 섬세하게 풀어내는 작품으로, 따뜻한 감동과 높은 완성도를 함께 보여줍니다.</p>
-              </div>
-            </article>
-
-            <article class="movie-card reveal delay-3">
-              <div class="movie-poster" style="--poster-a:#0ea5e9;--poster-b:#14b8a6;">
-                <span class="poster-chip">스릴러</span>
-                <span class="rating">9.5</span>
-              </div>
-              <div class="movie-body">
-                <h3>밤의 기록자</h3>
-                <div class="movie-meta">
-                  <span class="meta-pill">긴장감</span>
-                  <span class="meta-pill">반전</span>
-                </div>
-                <p>단서가 쌓일수록 퍼즐이 맞춰지는 구조로, 끝까지 시선을 놓치지 않게 만듭니다.</p>
-              </div>
-            </article>
-
-            <article class="movie-card reveal delay-4">
-              <div class="movie-poster" style="--poster-a:#f59e0b;--poster-b:#e11d48;">
-                <span class="poster-chip">로맨스</span>
-                <span class="rating">9.2</span>
-              </div>
-              <div class="movie-body">
-                <h3>한밤의 설렘</h3>
-                <div class="movie-meta">
-                  <span class="meta-pill">따뜻함</span>
-                  <span class="meta-pill">청춘</span>
-                </div>
-                <p>속도감 있는 전개보다 감정선에 집중한 로맨스 카드로, 호불호가 적은 편입니다.</p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="genres">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <h2 class="section-title">장르별 추천</h2>
-              <p class="section-subtitle">장르를 먼저 보면 선택이 쉬워집니다. 분위기와 취향을 빠르게 좁혀 보세요.</p>
-            </div>
-          </div>
-          <div class="genre-grid">
-            <article class="genre-card reveal delay-1">
-              <div>
-                <div class="genre-head">
-                  <div class="genre-icon" style="--icon-a:#7c3aed;--icon-b:#2563eb;">✦</div>
-                  <div>
-                    <h3>SF & 미래</h3>
-                    <p>세계관이 넓고 시각적 완성도가 높은 작품들</p>
-                  </div>
-                </div>
-                <p>거대한 설정과 정교한 미장센이 어우러지는 작품군을 모았습니다.</p>
-              </div>
-              <div class="genre-tags">
-                <span class="genre-tag">우주</span>
-                <span class="genre-tag">디스토피아</span>
-                <span class="genre-tag">사이버펑크</span>
-              </div>
-            </article>
-
-            <article class="genre-card reveal delay-2">
-              <div>
-                <div class="genre-head">
-                  <div class="genre-icon" style="--icon-a:#db2777;--icon-b:#f97316;">♥</div>
-                  <div>
-                    <h3>감성 드라마</h3>
-                    <p>인물의 감정이 중심이 되는 작품들</p>
-                  </div>
-                </div>
-                <p>짧은 대사 하나에도 여운이 남는 따뜻한 이야기를 추천합니다.</p>
-              </div>
-              <div class="genre-tags">
-                <span class="genre-tag">가족</span>
-                <span class="genre-tag">청춘</span>
-                <span class="genre-tag">휴먼</span>
-              </div>
-            </article>
-
-            <article class="genre-card reveal delay-3">
-              <div>
-                <div class="genre-head">
-                  <div class="genre-icon" style="--icon-a:#06b6d4;--icon-b:#10b981;">◉</div>
-                  <div>
-                    <h3>스릴러 & 미스터리</h3>
-                    <p>단서와 반전이 촘촘하게 이어지는 작품들</p>
-                  </div>
-                </div>
-                <p>집중해서 보기 좋은 긴장감 있는 작품을 선별했습니다.</p>
-              </div>
-              <div class="genre-tags">
-                <span class="genre-tag">추적</span>
-                <span class="genre-tag">반전</span>
-                <span class="genre-tag">심리전</span>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="today">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <h2 class="section-title">오늘의 추천 영화</h2>
-              <p class="section-subtitle">오늘 가장 먼저 볼 작품을 크게 보여주는 섹션입니다. 화면 전환 없이 바로 선택할 수 있습니다.</p>
-            </div>
-          </div>
-          <div class="today-layout">
-            <article class="today-card today-hero reveal delay-1">
-              <div>
-                <span class="today-badge">TODAY'S TREND</span>
-                <h3 style="font-size: clamp(1.9rem, 4vw, 3rem); margin-top: 18px;">그림자 항해자</h3>
-                <p style="max-width: 42ch; margin-top: 10px;">
-                  어둠 속에서 항로를 찾아가는 인물의 여정을 그린 작품.
-                  지금 반응이 좋은 작품답게, 서사와 분위기, 화면 구성이 모두 또렷합니다.
-                </p>
-              </div>
-              <div class="today-details">
-                <div class="today-kpis">
-                  <div class="kpi">
-                    <strong>9.7 / 10</strong>
-                    <span>사용자 평점</span>
-                  </div>
-                  <div class="kpi">
-                    <strong>127분</strong>
-                    <span>집중하기 좋은 길이</span>
-                  </div>
-                  <div class="kpi">
-                    <strong>4.8만</strong>
-                    <span>찜 목록 추가</span>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <aside class="today-card reveal delay-2">
-              <h3>이 작품을 추천하는 이유</h3>
-              <p style="margin-bottom: 18px;">
-                분위기 있는 연출, 차분하지만 강한 몰입감, 그리고 과하지 않은 감정선이
-                오늘 보기 좋은 작품 조건을 충족합니다.
+              <div class="eyebrow">Suwon · 7-day weather & outfit guide</div>
+              <h1 class="hero-title">수원 일주일 날씨와 옷차림을 한 번에</h1>
+              <p>
+                이번 주 수원은 <strong>25~26도대 낮기온</strong>이 이어지고,
+                소나기와 구름이 섞인 날이 있어요. 얇은 옷은 기본, 비 오는 날엔
+                우산과 가벼운 겉옷을 함께 챙기면 편합니다.
               </p>
-              <div class="today-list">
-                <div class="today-mini">
-                  <div class="mini-poster" style="--mini-a:#1d4ed8;--mini-b:#7c3aed;">A</div>
-                  <div>
-                    <h4>선택 이유 1</h4>
-                    <p>시작 10분 안에 세계관과 분위기를 명확하게 전달합니다.</p>
-                  </div>
+            </div>
+
+            <div>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#forecast">예보 바로 보기</a>
+                <a class="btn btn-secondary" href="#guide">옷차림 추천 보기</a>
+              </div>
+              <p style="margin-top:14px; color: var(--muted); font-size: 0.9rem;">
+                예보는 공개된 외부 일기예보 요약을 참고한 화면용 페이지이며, 실제 날씨는 바뀔 수 있습니다.
+              </p>
+            </div>
+          </div>
+
+          <aside class="hero-panel">
+            <div class="hero-summary">
+              <h2>이번 주 한 줄 요약</h2>
+              <p id="weekSummary">
+                낮은 덥고 밤은 살짝 선선합니다. 비 오는 날이 섞여 있어 가벼운 우산이 있으면 좋습니다.
+              </p>
+              <div class="pill-row" id="summaryPills">
+                <span class="pill">최고 26°C</span>
+                <span class="pill">최저 15°C</span>
+                <span class="pill">비 가능일 3일</span>
+                <span class="pill">추천: 반팔 + 얇은 겉옷</span>
+              </div>
+            </div>
+
+            <div class="hero-clue">
+              <div class="clue">
+                <strong>26°C</strong>
+                <span>가장 더운 낮 기온</span>
+              </div>
+              <div class="clue">
+                <strong>15°C</strong>
+                <span>가장 선선한 밤 기온</span>
+              </div>
+              <div class="clue">
+                <strong>3일</strong>
+                <span>비가 걸릴 가능성이 큰 날</span>
+              </div>
+              <div class="clue">
+                <strong>우산</strong>
+                <span>이번 주 필수 준비물</span>
+              </div>
+            </div>
+
+            <div class="hero-summary" style="background: rgba(104,213,255,0.08);">
+              <h2 style="margin-bottom: 10px;">오늘 추천 옷차림</h2>
+              <p id="todayOutfit">
+                반팔 티셔츠, 얇은 가디건, 접이식 우산, 미끄럼 덜한 신발
+              </p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="overview">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">핵심 정보</h2>
+              <p class="section-subtitle">
+                비개발자도 한눈에 보기 좋도록, 이번 주 날씨에서 바로 필요한 정보만 먼저 보여줍니다.
+              </p>
+            </div>
+            <a class="section-link" href="#forecast">7일 예보로 이동</a>
+          </div>
+          <div class="overview-grid">
+            <article class="info-card">
+              <strong>25~26°C</strong>
+              <span>낮에는 반팔이 가능하지만, 한여름처럼 무겁지는 않습니다.</span>
+            </article>
+            <article class="info-card">
+              <strong>15~18°C</strong>
+              <span>아침과 저녁은 얇은 겉옷이 있으면 훨씬 편합니다.</span>
+            </article>
+            <article class="info-card">
+              <strong>3일</strong>
+              <span>소나기와 산발적인 비가 있어 우산을 챙기는 쪽이 안전합니다.</span>
+            </article>
+            <article class="info-card">
+              <strong>반팔 + 겉옷</strong>
+              <span>기본은 가벼운 상의, 필요할 때만 얇게 덧입는 방식이 좋습니다.</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="forecast">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">7일 예보</h2>
+              <p class="section-subtitle">
+                카드를 눌러보면 그날의 옷차림 추천이 오른쪽에 바뀝니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="panel-shell">
+            <div class="section-panel">
+              <div class="forecast-grid" id="forecastGrid" aria-label="7일 예보 카드"></div>
+            </div>
+
+            <aside class="section-panel detail-card" id="detailPanel" aria-live="polite">
+              <div class="detail-head">
+                <p class="detail-day" id="detailDay">오늘</p>
+                <span class="detail-badge" id="detailBadge">현재 선택</span>
+              </div>
+              <p class="detail-weather" id="detailWeather">소나기</p>
+
+              <div class="detail-stats">
+                <div class="statbox">
+                  <span>낮 / 밤 기온</span>
+                  <strong id="detailTemp">25°C / 18°C</strong>
                 </div>
-                <div class="today-mini">
-                  <div class="mini-poster" style="--mini-a:#ef4444;--mini-b:#f59e0b;">B</div>
-                  <div>
-                    <h4>선택 이유 2</h4>
-                    <p>감상 후 여운이 남는 구조라 추천 만족도가 높습니다.</p>
-                  </div>
+                <div class="statbox">
+                  <span>강수 가능성</span>
+                  <strong id="detailRain">60%</strong>
                 </div>
-                <div class="today-mini">
-                  <div class="mini-poster" style="--mini-a:#0ea5e9;--mini-b:#10b981;">C</div>
-                  <div>
-                    <h4>선택 이유 3</h4>
-                    <p>스마트폰보다 큰 화면에서 더 잘 살아나는 장면 구성이 특징입니다.</p>
-                  </div>
-                </div>
+              </div>
+
+              <p class="detail-copy" id="detailCopy">
+                오전과 밤에 비가 올 수 있어서 우산을 꼭 챙기는 게 좋습니다.
+              </p>
+
+              <div class="outfit-box">
+                <h3>옷차림 추천</h3>
+                <p id="detailOutfit">반팔 + 얇은 방수 재킷 + 접이식 우산</p>
               </div>
             </aside>
           </div>
         </div>
       </section>
+
+      <section class="section" id="guide">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">기온별 옷차림 가이드</h2>
+              <p class="section-subtitle">
+                날씨가 애매할 때는 기온대만 기억해도 옷 고르기가 쉬워집니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="guide-grid">
+            <article class="guide-card">
+              <div class="guide-icon">☀</div>
+              <h3>26°C 이상</h3>
+              <p>덥게 느껴질 수 있어서 통풍이 잘 되는 옷이 좋아요.</p>
+              <ul class="guide-list">
+                <li>반팔, 린넨 셔츠</li>
+                <li>가벼운 바지나 치마</li>
+                <li>물병, 모자 챙기기</li>
+              </ul>
+            </article>
+
+            <article class="guide-card">
+              <div class="guide-icon">⛅</div>
+              <h3>23~25°C</h3>
+              <p>낮엔 괜찮지만 실내 에어컨이나 저녁 바람을 생각하면 한 겹이 더 좋습니다.</p>
+              <ul class="guide-list">
+                <li>반팔 + 얇은 셔츠</li>
+                <li>가벼운 운동화</li>
+                <li>가디건 하나 챙기기</li>
+              </ul>
+            </article>
+
+            <article class="guide-card">
+              <div class="guide-icon">🌙</div>
+              <h3>18~22°C</h3>
+              <p>아침저녁이 선선해서 얇은 겉옷이 있으면 훨씬 편합니다.</p>
+              <ul class="guide-list">
+                <li>긴팔 또는 얇은 니트</li>
+                <li>바람막이</li>
+                <li>저녁 산책용 한 겹</li>
+              </ul>
+            </article>
+
+            <article class="guide-card">
+              <div class="guide-icon">☂</div>
+              <h3>비 오는 날</h3>
+              <p>비 소식이 보이면 신발과 가방까지 조금 더 신경 쓰면 좋아요.</p>
+              <ul class="guide-list">
+                <li>접이식 우산</li>
+                <li>방수 재질 아우터</li>
+                <li>미끄럼 덜한 신발</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="checklist">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">오늘 준비물 체크리스트</h2>
+              <p class="section-subtitle">
+                외출 전에 이것만 보고 나가도 크게 실패하지 않습니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="check-grid">
+            <article class="check-card">
+              <div class="check-icon">1</div>
+              <h3>우산</h3>
+              <p>이번 주는 비가 섞인 날이 있어서 접이식 우산 하나가 제일 효율적입니다.</p>
+              <ul class="check-list">
+                <li>가방에 넣기 쉬운 크기</li>
+                <li>오전에 비가 오면 필수</li>
+              </ul>
+            </article>
+
+            <article class="check-card">
+              <div class="check-icon">2</div>
+              <h3>얇은 겉옷</h3>
+              <p>낮에는 괜찮아도 저녁엔 살짝 서늘해질 수 있습니다.</p>
+              <ul class="check-list">
+                <li>가디건, 셔츠, 바람막이</li>
+                <li>실내 냉방 대비</li>
+              </ul>
+            </article>
+
+            <article class="check-card">
+              <div class="check-icon">3</div>
+              <h3>편한 신발</h3>
+              <p>비가 오는 날엔 미끄럼을 줄여주는 신발이 더 안전합니다.</p>
+              <ul class="check-list">
+                <li>방수 또는 발이 편한 운동화</li>
+                <li>장시간 걸어도 부담 적음</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="footer-cta">
+        <div class="container">
+          <div class="cta-box">
+            <div>
+              <h2>외출 전에 딱 30초만 확인하세요</h2>
+              <p>
+                오늘이 비 오는 날인지, 오후에 더워지는지, 저녁에 겉옷이 필요한지
+                이 페이지 한 장으로 빠르게 판단할 수 있습니다.
+              </p>
+            </div>
+            <div class="cta-stack">
+              <div class="cta-note">1. 비 가능성이 높으면 우산을 먼저 챙기기</div>
+              <div class="cta-note">2. 낮 기온이 25°C 전후면 반팔 + 얇은 겉옷이 무난함</div>
+              <div class="cta-note">3. 저녁이 16°C 안팎이면 얇은 가디건이 있으면 좋음</div>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <footer id="footer">
+    <footer>
       <div class="container">
-        <span class="sr-only">Footer</span>
         <div class="footer-box">
           <div>
-            <strong style="color: var(--text); display:block; margin-bottom: 6px;">시네마 셀렉트</strong>
-            <span>단일 HTML 파일로 완성한 영화 추천 플랫폼 메인 페이지</span>
+            <strong style="color: var(--text); display:block; margin-bottom: 6px;">수원 날씨 가이드</strong>
+            <span>수원 일주일 날씨와 옷차림 추천을 한 화면에 정리한 단일 HTML 페이지</span>
           </div>
           <div class="footer-links" aria-label="푸터 링크">
-            <a href="#popular">인기 영화</a>
-            <a href="#genres">장르 추천</a>
-            <a href="#today">오늘의 추천</a>
+            <a href="#overview">핵심</a>
+            <a href="#forecast">7일 예보</a>
+            <a href="#guide">옷차림</a>
+            <a href="#checklist">준비물</a>
           </div>
         </div>
       </div>
@@ -995,12 +1084,167 @@
   </div>
 
   <script>
-    (function () {
-      const cards = document.querySelectorAll('.movie-card, .genre-card, .today-card');
-      cards.forEach((card, index) => {
-        card.style.animationDelay = `${index * 80}ms`;
+    const forecast = [
+      {
+        day: "오늘",
+        weather: "소나기",
+        icon: "🌧️",
+        high: 25,
+        low: 18,
+        rain: 60,
+        summary: "오전과 밤에 비가 올 수 있어요.",
+        outfit: "반팔 + 얇은 방수 재킷 + 접이식 우산",
+        copy: "이날은 우산이 가장 중요합니다. 낮엔 괜찮아도 갑자기 비가 올 수 있어요.",
+      },
+      {
+        day: "내일",
+        weather: "구름 조금",
+        icon: "⛅",
+        high: 26,
+        low: 17,
+        rain: 24,
+        summary: "낮엔 덥지 않지만 바람이 살짝 느껴집니다.",
+        outfit: "반팔 + 얇은 셔츠 + 가벼운 운동화",
+        copy: "비는 적지만 아침저녁 기온차가 있어 얇은 겉옷이 있으면 편합니다.",
+      },
+      {
+        day: "+2일",
+        weather: "산발적 소나기",
+        icon: "🌦️",
+        high: 26,
+        low: 17,
+        rain: 36,
+        summary: "가끔 비가 지나가니 이동 동선을 짧게 잡으면 좋아요.",
+        outfit: "통기성 좋은 상의 + 우산 + 방수 신발",
+        copy: "외출이 길다면 방수 기능이 있는 신발이나 양말 여분을 생각해보세요.",
+      },
+      {
+        day: "+3일",
+        weather: "구름 많음",
+        icon: "☁️",
+        high: 25,
+        low: 16,
+        rain: 24,
+        summary: "대체로 무난한 날씨라 활동하기 괜찮습니다.",
+        outfit: "반팔 + 얇은 가디건",
+        copy: "낮엔 괜찮지만 실내 냉방 때문에 겉옷이 있으면 더 편합니다.",
+      },
+      {
+        day: "+4일",
+        weather: "간헐적 소나기",
+        icon: "🌧️",
+        high: 25,
+        low: 16,
+        rain: 33,
+        summary: "비가 갑자기 올 수 있어 우산이 있으면 마음이 편합니다.",
+        outfit: "얇은 재킷 + 접이식 우산 + 편한 신발",
+        copy: "출퇴근이나 등하교처럼 이동이 많으면 우산과 겉옷을 함께 챙기세요.",
+      },
+      {
+        day: "+5일",
+        weather: "구름 조금",
+        icon: "⛅",
+        high: 25,
+        low: 16,
+        rain: 16,
+        summary: "비 걱정은 조금 줄고, 기온도 무난한 편입니다.",
+        outfit: "반팔 + 얇은 셔츠 또는 카디건",
+        copy: "주간 활동이나 산책하기에 부담이 적은 조합입니다.",
+      },
+      {
+        day: "+6일",
+        weather: "구름 조금",
+        icon: "⛅",
+        high: 25,
+        low: 15,
+        rain: 10,
+        summary: "이번 주에서 가장 안정적인 날에 가깝습니다.",
+        outfit: "반팔 + 얇은 겉옷(아침 저녁용)",
+        copy: "낮은 편하지만 아침저녁은 선선하니 얇은 외투가 있으면 좋아요.",
+      },
+    ];
+
+    const forecastGrid = document.getElementById("forecastGrid");
+    const detailDay = document.getElementById("detailDay");
+    const detailWeather = document.getElementById("detailWeather");
+    const detailTemp = document.getElementById("detailTemp");
+    const detailRain = document.getElementById("detailRain");
+    const detailCopy = document.getElementById("detailCopy");
+    const detailOutfit = document.getElementById("detailOutfit");
+    const todayOutfit = document.getElementById("todayOutfit");
+    const weekSummary = document.getElementById("weekSummary");
+
+    function outfitLabel(day) {
+      if (day.rain >= 30) return "우산 + 얇은 방수 아우터";
+      if (day.high >= 26) return "반팔 + 통기성 좋은 옷 + 얇은 겉옷";
+      if (day.high >= 23) return "반팔 + 얇은 셔츠";
+      return "긴팔 + 가벼운 겉옷";
+    }
+
+    function renderSummary() {
+      const highs = forecast.map((item) => item.high);
+      const lows = forecast.map((item) => item.low);
+      const rainDays = forecast.filter((item) => item.rain >= 30).length;
+      const summary = `낮 최고 ${Math.max(...highs)}°C, 밤 최저 ${Math.min(...lows)}°C. 비 가능성이 큰 날은 ${rainDays}일이라 우산을 같이 챙기는 게 좋습니다.`;
+      weekSummary.textContent = summary;
+      todayOutfit.textContent = outfitLabel(forecast[0]);
+    }
+
+    function renderDetail(item) {
+      detailDay.textContent = item.day;
+      detailWeather.textContent = `${item.icon} ${item.weather}`;
+      detailTemp.textContent = `${item.high}°C / ${item.low}°C`;
+      detailRain.textContent = `${item.rain}%`;
+      detailCopy.textContent = item.copy;
+      detailOutfit.textContent = item.outfit;
+      todayOutfit.textContent = outfitLabel(item);
+    }
+
+    function setActiveCard(button) {
+      document.querySelectorAll(".forecast-card").forEach((card) => {
+        card.classList.remove("is-active");
+        card.setAttribute("aria-pressed", "false");
       });
-    })();
+      button.classList.add("is-active");
+      button.setAttribute("aria-pressed", "true");
+    }
+
+    forecast.forEach((item, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "forecast-card";
+      button.setAttribute("aria-pressed", "false");
+      button.innerHTML = `
+        <div class="forecast-top">
+          <div>
+            <div class="forecast-day">${item.day}</div>
+            <div class="forecast-weather">${item.icon} ${item.weather}</div>
+          </div>
+          <div class="forecast-icon" aria-hidden="true">${item.icon}</div>
+        </div>
+        <div class="forecast-meta">
+          <span class="meta">낮 ${item.high}°C</span>
+          <span class="meta">밤 ${item.low}°C</span>
+          <span class="meta">강수 ${item.rain}%</span>
+        </div>
+        <p>${item.summary}</p>
+      `;
+
+      button.addEventListener("click", () => {
+        setActiveCard(button);
+        renderDetail(item);
+      });
+
+      forecastGrid.appendChild(button);
+
+      if (index === 0) {
+        button.classList.add("is-active");
+        button.setAttribute("aria-pressed", "true");
+        renderDetail(item);
+      }
+    });
+
+    renderSummary();
   </script>
 </body>
 </html>
